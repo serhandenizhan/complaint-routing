@@ -1,0 +1,315 @@
+id,label,label_source
+1389,Veteriner İşleri,human
+528,Park ve Bahçeler,human
+1014,Kültür ve Sosyal İşler,human
+286,Fen İşleri,human_corrected
+2125,Zabıta,human
+2268,İnsan kontrolü,human
+2123,Veteriner İşleri,human
+351,Zabıta,human
+2537,Fen İşleri,human
+1604,Temizlik İşleri,human
+3004,Büyükşehir'e aktar,human
+1576,Büyükşehir'e aktar,human
+16,Kültür ve Sosyal İşler,human
+2888,Fen İşleri,human_corrected
+116,İmar ve Şehircilik,human
+510,Kültür ve Sosyal İşler,human
+1597,Temizlik İşleri,human
+2840,Veteriner İşleri,human
+1682,Kültür ve Sosyal İşler,human
+1574,Mali Hizmetler,human
+867,Kültür ve Sosyal İşler,human
+2962,Mali Hizmetler,human
+3182,Büyükşehir'e aktar,human
+836,Veteriner İşleri,human
+1691,Zabıta,human
+436,Fen İşleri,human_corrected
+2345,Temizlik İşleri,human
+3272,Park ve Bahçeler,human
+953,Zabıta,human
+3251,Büyükşehir'e aktar,human
+81,Fen İşleri,human_corrected
+1951,Kültür ve Sosyal İşler,human
+2364,Park ve Bahçeler,human
+273,İmar ve Şehircilik,human
+1277,Veteriner İşleri,human
+1166,Mali Hizmetler,human
+2879,Büyükşehir'e aktar,human
+2750,Kültür ve Sosyal İşler,human
+1013,Fen İşleri,human
+1737,Kültür ve Sosyal İşler,human
+3107,İnsan kontrolü,human
+98,Kültür ve Sosyal İşler,human
+69,Veteriner İşleri,human
+2182,Büyükşehir'e aktar,human
+2931,Temizlik İşleri,human
+1126,Büyükşehir'e aktar,human
+3241,İnsan kontrolü,human
+95,Kültür ve Sosyal İşler,human
+504,Zabıta,human
+1912,İnsan kontrolü,human
+881,İmar ve Şehircilik,human
+1606,Kültür ve Sosyal İşler,human
+2164,Zabıta,human
+2774,Temizlik İşleri,human
+731,Temizlik İşleri,human
+742,Park ve Bahçeler,human
+2758,Fen İşleri,human
+205,Veteriner İşleri,human
+231,Veteriner İşleri,human
+692,Fen İşleri,human
+2980,Büyükşehir'e aktar,human
+573,Temizlik İşleri,human
+1209,Büyükşehir'e aktar,human
+299,Zabıta,human
+187,Park ve Bahçeler,human
+1125,Zabıta,claude
+600,İmar ve Şehircilik,claude
+1326,Büyükşehir'e aktar,claude
+2303,Büyükşehir'e aktar,claude
+2495,Zabıta,claude
+2300,Kültür ve Sosyal İşler,claude
+2057,Fen İşleri,claude
+656,Fen İşleri,claude
+2912,Veteriner İşleri,claude
+1585,İnsan kontrolü,claude
+2237,Fen İşleri,claude
+580,Mali Hizmetler,human
+397,Zabıta,claude
+3253,Zabıta,claude
+703,Temizlik İşleri,claude
+1027,Kültür ve Sosyal İşler,claude
+1946,Veteriner İşleri,claude
+2167,Fen İşleri,claude
+2251,İnsan kontrolü,claude
+1530,Zabıta,claude
+2307,Veteriner İşleri,claude
+2782,Mali Hizmetler,human
+111,Kültür ve Sosyal İşler,claude
+1178,Büyükşehir'e aktar,human
+921,İmar ve Şehircilik,claude
+1372,Veteriner İşleri,claude
+2639,Kültür ve Sosyal İşler,claude
+1173,Temizlik İşleri,claude
+3043,Kültür ve Sosyal İşler,claude
+1230,Fen İşleri,human
+1729,Fen İşleri,claude
+1387,Zabıta,claude
+2407,Mali Hizmetler,claude
+1524,Zabıta,claude
+1483,Park ve Bahçeler,claude
+2362,Veteriner İşleri,claude
+1898,Kültür ve Sosyal İşler,claude
+2505,Fen İşleri,claude
+3123,Temizlik İşleri,claude
+2071,Temizlik İşleri,claude
+1643,Veteriner İşleri,claude
+3199,Kültür ve Sosyal İşler,human
+2183,Fen İşleri,claude
+1614,İmar ve Şehircilik,claude
+3318,İnsan kontrolü,human
+841,Mali Hizmetler,claude
+519,Büyükşehir'e aktar,claude
+1943,Mali Hizmetler,claude
+2998,Büyükşehir'e aktar,claude
+1726,Büyükşehir'e aktar,claude
+2506,Zabıta,claude
+1702,Park ve Bahçeler,claude
+2647,Temizlik İşleri,claude
+2490,Veteriner İşleri,claude
+2902,Veteriner İşleri,claude
+622,Fen İşleri,human
+1487,Zabıta,claude
+2567,Zabıta,claude
+1142,İnsan kontrolü,claude
+1600,Zabıta,claude
+3273,Büyükşehir'e aktar,claude
+1752,Park ve Bahçeler,claude
+1535,Park ve Bahçeler,human_corrected
+2739,Veteriner İşleri,claude
+2367,Temizlik İşleri,claude
+1738,İnsan kontrolü,claude
+677,Fen İşleri,claude
+2244,Büyükşehir'e aktar,claude
+2622,Kültür ve Sosyal İşler,claude
+2667,Temizlik İşleri,claude
+1938,Temizlik İşleri,claude
+1913,Kültür ve Sosyal İşler,claude
+1797,Kültür ve Sosyal İşler,claude
+1030,Kültür ve Sosyal İşler,claude
+1062,Büyükşehir'e aktar,claude
+1327,Park ve Bahçeler,claude
+2876,Veteriner İşleri,claude
+838,Mali Hizmetler,claude
+3033,Kültür ve Sosyal İşler,claude
+2474,Veteriner İşleri,claude
+487,Fen İşleri,claude
+2515,Kültür ve Sosyal İşler,claude
+2386,İnsan kontrolü,claude
+1644,Zabıta,claude
+1028,Kültür ve Sosyal İşler,claude
+2194,Temizlik İşleri,claude
+3242,Zabıta,claude
+2741,Kültür ve Sosyal İşler,claude
+1587,Kültür ve Sosyal İşler,claude
+530,Temizlik İşleri,claude
+2919,Büyükşehir'e aktar,claude
+2838,Park ve Bahçeler,claude
+228,Veteriner İşleri,claude
+1795,İnsan kontrolü,human_unsure
+124,Veteriner İşleri,claude
+1136,Kültür ve Sosyal İşler,claude
+581,Zabıta,claude
+642,Fen İşleri,claude
+2410,Fen İşleri,claude
+1646,İnsan kontrolü,claude
+735,Temizlik İşleri,claude
+3317,Fen İşleri,claude
+2977,Büyükşehir'e aktar,claude
+3296,Fen İşleri,claude
+1835,İnsan kontrolü,claude
+1417,Veteriner İşleri,claude
+1012,Fen İşleri,claude
+1329,İnsan kontrolü,human
+874,Kültür ve Sosyal İşler,claude
+2957,Fen İşleri,claude
+2038,Kültür ve Sosyal İşler,claude
+2717,Büyükşehir'e aktar,human
+2896,Park ve Bahçeler,claude
+1622,Zabıta,claude
+2514,Veteriner İşleri,claude
+2976,Büyükşehir'e aktar,claude
+374,Temizlik İşleri,claude
+912,İnsan kontrolü,claude
+278,Zabıta,human
+1764,Zabıta,claude
+3039,Zabıta,claude
+1120,Mali Hizmetler,claude
+511,Zabıta,claude
+3044,Büyükşehir'e aktar,claude
+1220,Zabıta,claude
+855,İnsan kontrolü,human
+1501,Zabıta,claude
+963,Veteriner İşleri,claude
+3148,Büyükşehir'e aktar,claude
+536,Fen İşleri,human
+1299,Temizlik İşleri,human
+1778,Park ve Bahçeler,claude
+1162,Fen İşleri,claude
+154,Kültür ve Sosyal İşler,claude
+3191,Büyükşehir'e aktar,claude
+2724,İnsan kontrolü,human
+11,Fen İşleri,claude
+666,Veteriner İşleri,claude
+1117,Mali Hizmetler,claude
+2073,Veteriner İşleri,claude
+2779,Temizlik İşleri,claude
+1322,Kültür ve Sosyal İşler,human
+1280,Fen İşleri,human
+2380,Zabıta,claude
+3003,Büyükşehir'e aktar,claude
+924,Temizlik İşleri,claude
+3284,Fen İşleri,claude
+2844,Kültür ve Sosyal İşler,human
+3134,Büyükşehir'e aktar,claude
+540,Fen İşleri,human
+163,Zabıta,claude
+718,Zabıta,claude
+2808,Mali Hizmetler,claude
+2781,Fen İşleri,claude
+3290,Büyükşehir'e aktar,claude
+307,Temizlik İşleri,claude
+2391,Veteriner İşleri,claude
+147,Park ve Bahçeler,claude
+2966,Fen İşleri,claude
+2318,Zabıta,claude
+1801,Kültür ve Sosyal İşler,claude
+195,Temizlik İşleri,claude
+2588,Veteriner İşleri,claude
+2520,Veteriner İşleri,claude
+1171,Fen İşleri,claude
+1253,Temizlik İşleri,claude
+2673,Temizlik İşleri,claude
+201,İnsan kontrolü,claude
+774,Veteriner İşleri,claude
+1798,Zabıta,claude
+569,Fen İşleri,claude
+3294,Kültür ve Sosyal İşler,human
+2540,Temizlik İşleri,human_corrected
+378,Kültür ve Sosyal İşler,claude
+1923,Temizlik İşleri,human
+232,Veteriner İşleri,claude
+2829,Kültür ve Sosyal İşler,claude
+1498,Fen İşleri,claude
+3111,Veteriner İşleri,claude
+1052,Kültür ve Sosyal İşler,claude
+225,Veteriner İşleri,claude
+1980,Kültür ve Sosyal İşler,claude
+1190,Büyükşehir'e aktar,claude
+2168,Büyükşehir'e aktar,claude
+1282,Büyükşehir'e aktar,claude
+2653,Zabıta,claude
+1919,Park ve Bahçeler,claude
+2172,Büyükşehir'e aktar,claude
+211,İnsan kontrolü,claude
+131,Kültür ve Sosyal İşler,human
+2737,Fen İşleri,claude
+2091,Fen İşleri,claude
+2508,Veteriner İşleri,human
+108,Zabıta,claude
+1131,Mali Hizmetler,claude
+583,Fen İşleri,claude
+3030,Büyükşehir'e aktar,claude
+812,Fen İşleri,claude
+983,Temizlik İşleri,claude
+1257,Temizlik İşleri,claude
+1393,Park ve Bahçeler,claude
+240,Kültür ve Sosyal İşler,claude
+3308,Park ve Bahçeler,claude
+1525,İnsan kontrolü,human
+2591,Fen İşleri,claude
+1137,Fen İşleri,claude
+1139,Kültür ve Sosyal İşler,claude
+2671,Veteriner İşleri,claude
+2342,Temizlik İşleri,claude
+1266,Zabıta,claude
+1565,Temizlik İşleri,claude
+2066,Zabıta,claude
+346,Zabıta,claude
+3177,Büyükşehir'e aktar,claude
+2691,Zabıta,claude
+3145,Fen İşleri,claude
+2174,Zabıta,claude
+1964,Temizlik İşleri,claude
+2070,Veteriner İşleri,claude
+823,Fen İşleri,claude
+2727,Kültür ve Sosyal İşler,claude
+2141,Kültür ve Sosyal İşler,claude
+224,İnsan kontrolü,claude
+1149,Temizlik İşleri,claude
+1245,Zabıta,claude
+714,Veteriner İşleri,claude
+2917,Veteriner İşleri,claude
+2192,Veteriner İşleri,claude
+1833,Zabıta,claude
+2756,Veteriner İşleri,human
+1271,Temizlik İşleri,claude
+1521,Zabıta,claude
+2708,Temizlik İşleri,claude
+2090,Fen İşleri,human
+203,İmar ve Şehircilik,claude
+513,İmar ve Şehircilik,claude
+790,İmar ve Şehircilik,human_corrected
+848,İmar ve Şehircilik,claude
+1084,İmar ve Şehircilik,claude
+1580,İmar ve Şehircilik,claude
+2176,İmar ve Şehircilik,claude
+2501,İmar ve Şehircilik,claude
+2658,İmar ve Şehircilik,claude
+248,Mali Hizmetler,claude
+579,Mali Hizmetler,claude
+1119,Mali Hizmetler,claude
+2376,Mali Hizmetler,claude
+2799,Mali Hizmetler,claude
+2978,Mali Hizmetler,claude

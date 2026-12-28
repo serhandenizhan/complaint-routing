@@ -1,0 +1,859 @@
+id,claude,gemini
+4,İnsan kontrolü,
+6,Veteriner İşleri,Veteriner İşleri
+8,İnsan kontrolü,
+17,Fen İşleri,Büyükşehir'e aktar
+38,Veteriner İşleri,Veteriner İşleri
+40,Zabıta,Zabıta
+42,İnsan kontrolü,
+43,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+47,Temizlik İşleri,Temizlik İşleri
+49,İnsan kontrolü,
+50,İnsan kontrolü,
+51,Zabıta,Zabıta
+53,İnsan kontrolü,
+56,Kültür ve Sosyal İşler,İnsan kontrolü
+58,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+62,Park ve Bahçeler,Park ve Bahçeler
+63,Zabıta,Zabıta
+70,Veteriner İşleri,Veteriner İşleri
+73,Fen İşleri,Fen İşleri
+77,Veteriner İşleri,Veteriner İşleri
+84,Kültür ve Sosyal İşler,İnsan kontrolü
+90,İnsan kontrolü,
+92,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+93,Park ve Bahçeler,Kültür ve Sosyal İşler
+94,Fen İşleri,Fen İşleri
+99,Veteriner İşleri,Veteriner İşleri
+101,İnsan kontrolü,
+103,Zabıta,Zabıta
+106,Fen İşleri,Fen İşleri
+109,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+114,İnsan kontrolü,
+115,Veteriner İşleri,Veteriner İşleri
+118,İmar ve Şehircilik,İmar ve Şehircilik
+119,İnsan kontrolü,
+121,İmar ve Şehircilik,İmar ve Şehircilik
+122,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+123,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+126,İnsan kontrolü,
+128,İnsan kontrolü,
+136,İnsan kontrolü,
+137,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+139,Veteriner İşleri,Veteriner İşleri
+141,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+152,Fen İşleri,Fen İşleri
+153,İnsan kontrolü,
+155,İnsan kontrolü,
+157,Zabıta,Zabıta
+158,İnsan kontrolü,
+159,İnsan kontrolü,
+162,Park ve Bahçeler,Park ve Bahçeler
+164,İnsan kontrolü,
+168,Park ve Bahçeler,Park ve Bahçeler
+169,İnsan kontrolü,
+176,İnsan kontrolü,
+177,İnsan kontrolü,
+178,Veteriner İşleri,Veteriner İşleri
+179,İnsan kontrolü,
+181,Veteriner İşleri,Veteriner İşleri
+182,İnsan kontrolü,
+183,İnsan kontrolü,
+184,Zabıta,Zabıta
+185,İnsan kontrolü,
+186,İnsan kontrolü,
+188,Zabıta,Zabıta
+190,İnsan kontrolü,
+199,Zabıta,Zabıta
+204,İmar ve Şehircilik,İmar ve Şehircilik
+206,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+208,Park ve Bahçeler,Kültür ve Sosyal İşler
+210,İmar ve Şehircilik,İmar ve Şehircilik
+213,Park ve Bahçeler,Park ve Bahçeler
+217,Zabıta,Zabıta
+218,Fen İşleri,Fen İşleri
+229,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+230,İnsan kontrolü,
+241,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+242,Fen İşleri,Fen İşleri
+245,Temizlik İşleri,Park ve Bahçeler
+258,İnsan kontrolü,
+259,Zabıta,Zabıta
+262,Zabıta,Zabıta
+264,Veteriner İşleri,Veteriner İşleri
+265,Temizlik İşleri,Temizlik İşleri
+270,Zabıta,Zabıta
+280,Zabıta,Zabıta
+281,Veteriner İşleri,Veteriner İşleri
+282,Temizlik İşleri,Temizlik İşleri
+288,İmar ve Şehircilik,Zabıta
+290,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+291,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+297,Fen İşleri,İmar ve Şehircilik
+301,İnsan kontrolü,
+302,İnsan kontrolü,
+310,Zabıta,Zabıta
+312,Veteriner İşleri,Veteriner İşleri
+313,Veteriner İşleri,Veteriner İşleri
+316,İmar ve Şehircilik,İnsan kontrolü
+317,Zabıta,Zabıta
+318,Veteriner İşleri,Veteriner İşleri
+345,Veteriner İşleri,Veteriner İşleri
+348,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+353,Zabıta,Zabıta
+356,İmar ve Şehircilik,Zabıta
+360,Veteriner İşleri,Veteriner İşleri
+363,Kültür ve Sosyal İşler,İnsan kontrolü
+365,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+368,Park ve Bahçeler,Park ve Bahçeler
+370,Zabıta,Zabıta
+376,İnsan kontrolü,
+377,Veteriner İşleri,Veteriner İşleri
+379,Zabıta,Fen İşleri
+385,İnsan kontrolü,
+388,Veteriner İşleri,İnsan kontrolü
+389,Temizlik İşleri,Temizlik İşleri
+392,İnsan kontrolü,
+394,Veteriner İşleri,Veteriner İşleri
+404,Zabıta,Zabıta
+412,Park ve Bahçeler,Park ve Bahçeler
+413,Veteriner İşleri,Veteriner İşleri
+416,Temizlik İşleri,Temizlik İşleri
+417,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+418,Park ve Bahçeler,Park ve Bahçeler
+423,Veteriner İşleri,Veteriner İşleri
+427,Zabıta,Zabıta
+431,Veteriner İşleri,Veteriner İşleri
+432,Temizlik İşleri,Temizlik İşleri
+433,Park ve Bahçeler,Park ve Bahçeler
+435,Park ve Bahçeler,Park ve Bahçeler
+438,İnsan kontrolü,
+439,Temizlik İşleri,İnsan kontrolü
+446,İnsan kontrolü,
+447,Fen İşleri,Fen İşleri
+451,Park ve Bahçeler,Park ve Bahçeler
+452,Mali Hizmetler,Mali Hizmetler
+455,İnsan kontrolü,
+460,İnsan kontrolü,
+461,Veteriner İşleri,Veteriner İşleri
+466,İnsan kontrolü,
+467,İnsan kontrolü,
+468,Zabıta,Zabıta
+475,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+477,İnsan kontrolü,
+479,İnsan kontrolü,
+481,Zabıta,Zabıta
+484,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+489,Fen İşleri,Fen İşleri
+490,Veteriner İşleri,Veteriner İşleri
+495,Park ve Bahçeler,Park ve Bahçeler
+497,Temizlik İşleri,Park ve Bahçeler
+508,Veteriner İşleri,Veteriner İşleri
+512,Temizlik İşleri,Temizlik İşleri
+515,Veteriner İşleri,Veteriner İşleri
+518,İnsan kontrolü,
+521,İnsan kontrolü,
+532,Kültür ve Sosyal İşler,İnsan kontrolü
+534,Veteriner İşleri,Veteriner İşleri
+535,Temizlik İşleri,Temizlik İşleri
+539,Veteriner İşleri,Veteriner İşleri
+541,Veteriner İşleri,Veteriner İşleri
+543,İnsan kontrolü,
+552,İnsan kontrolü,
+554,Veteriner İşleri,Veteriner İşleri
+556,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+558,Fen İşleri,Fen İşleri
+561,Veteriner İşleri,Park ve Bahçeler
+565,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+568,Veteriner İşleri,Veteriner İşleri
+571,Veteriner İşleri,Veteriner İşleri
+574,Veteriner İşleri,Veteriner İşleri
+575,Fen İşleri,Fen İşleri
+578,Veteriner İşleri,Veteriner İşleri
+582,Kültür ve Sosyal İşler,İnsan kontrolü
+593,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+596,Fen İşleri,Fen İşleri
+598,Mali Hizmetler,Mali Hizmetler
+601,İnsan kontrolü,
+605,Fen İşleri,Fen İşleri
+612,Fen İşleri,Fen İşleri
+617,Büyükşehir'e aktar,Büyükşehir'e aktar
+620,Fen İşleri,Fen İşleri
+621,Fen İşleri,Fen İşleri
+623,İnsan kontrolü,
+625,Veteriner İşleri,Veteriner İşleri
+627,Veteriner İşleri,Veteriner İşleri
+631,Veteriner İşleri,Veteriner İşleri
+635,Büyükşehir'e aktar,Büyükşehir'e aktar
+636,İnsan kontrolü,
+637,Fen İşleri,Fen İşleri
+638,Fen İşleri,Fen İşleri
+640,Fen İşleri,Fen İşleri
+643,Veteriner İşleri,Veteriner İşleri
+645,Zabıta,Zabıta
+647,Veteriner İşleri,Veteriner İşleri
+649,Veteriner İşleri,Veteriner İşleri
+664,Veteriner İşleri,Veteriner İşleri
+665,Veteriner İşleri,Veteriner İşleri
+669,Veteriner İşleri,Zabıta
+674,İnsan kontrolü,
+678,Veteriner İşleri,Veteriner İşleri
+680,Fen İşleri,Fen İşleri
+682,İnsan kontrolü,
+683,İnsan kontrolü,
+686,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+688,Mali Hizmetler,Mali Hizmetler
+691,Zabıta,Zabıta
+693,Temizlik İşleri,Temizlik İşleri
+695,Fen İşleri,Fen İşleri
+698,Zabıta,Zabıta
+702,İmar ve Şehircilik,İmar ve Şehircilik
+706,Zabıta,Zabıta
+707,Fen İşleri,Fen İşleri
+719,Temizlik İşleri,Temizlik İşleri
+722,Temizlik İşleri,Temizlik İşleri
+737,Fen İşleri,Fen İşleri
+739,İnsan kontrolü,
+750,Veteriner İşleri,Veteriner İşleri
+751,Park ve Bahçeler,Park ve Bahçeler
+752,Park ve Bahçeler,Park ve Bahçeler
+754,Kültür ve Sosyal İşler,İnsan kontrolü
+762,Veteriner İşleri,Veteriner İşleri
+770,İnsan kontrolü,
+772,Zabıta,Zabıta
+775,Park ve Bahçeler,İnsan kontrolü
+776,Park ve Bahçeler,Park ve Bahçeler
+780,Veteriner İşleri,Veteriner İşleri
+787,Veteriner İşleri,Veteriner İşleri
+791,İmar ve Şehircilik,İmar ve Şehircilik
+792,Veteriner İşleri,Veteriner İşleri
+795,Zabıta,Zabıta
+797,Veteriner İşleri,Veteriner İşleri
+804,Veteriner İşleri,Veteriner İşleri
+810,Zabıta,Zabıta
+811,Veteriner İşleri,Veteriner İşleri
+815,Mali Hizmetler,Mali Hizmetler
+819,Mali Hizmetler,Mali Hizmetler
+822,Fen İşleri,Fen İşleri
+824,Fen İşleri,Fen İşleri
+825,Fen İşleri,Fen İşleri
+826,Park ve Bahçeler,Park ve Bahçeler
+833,İnsan kontrolü,
+834,Park ve Bahçeler,Park ve Bahçeler
+842,Temizlik İşleri,Temizlik İşleri
+846,Park ve Bahçeler,Park ve Bahçeler
+849,Veteriner İşleri,Veteriner İşleri
+853,Veteriner İşleri,Veteriner İşleri
+856,İmar ve Şehircilik,İmar ve Şehircilik
+871,Fen İşleri,Fen İşleri
+875,İnsan kontrolü,
+876,Veteriner İşleri,Veteriner İşleri
+878,Büyükşehir'e aktar,Büyükşehir'e aktar
+880,İnsan kontrolü,
+904,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+905,İnsan kontrolü,
+907,İnsan kontrolü,
+911,İnsan kontrolü,
+914,Fen İşleri,Fen İşleri
+915,İnsan kontrolü,
+916,İnsan kontrolü,
+917,İnsan kontrolü,
+918,İnsan kontrolü,
+919,Büyükşehir'e aktar,Büyükşehir'e aktar
+923,Fen İşleri,Fen İşleri
+930,Kültür ve Sosyal İşler,İnsan kontrolü
+931,Zabıta,Zabıta
+934,Büyükşehir'e aktar,Büyükşehir'e aktar
+935,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+937,İnsan kontrolü,
+938,İnsan kontrolü,
+940,Zabıta,Zabıta
+945,Büyükşehir'e aktar,Kültür ve Sosyal İşler
+946,Park ve Bahçeler,Park ve Bahçeler
+954,Temizlik İşleri,Temizlik İşleri
+956,Kültür ve Sosyal İşler,İnsan kontrolü
+957,Büyükşehir'e aktar,İnsan kontrolü
+959,Park ve Bahçeler,Park ve Bahçeler
+961,İnsan kontrolü,
+964,Zabıta,Zabıta
+970,Fen İşleri,Fen İşleri
+977,İnsan kontrolü,
+981,İnsan kontrolü,
+989,İnsan kontrolü,
+990,Zabıta,Zabıta
+991,Zabıta,Zabıta
+997,Park ve Bahçeler,Park ve Bahçeler
+999,Zabıta,Park ve Bahçeler
+1004,Temizlik İşleri,Temizlik İşleri
+1005,Temizlik İşleri,Temizlik İşleri
+1006,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1011,Büyükşehir'e aktar,Zabıta
+1016,İnsan kontrolü,
+1018,Fen İşleri,Fen İşleri
+1019,Zabıta,Zabıta
+1022,Zabıta,Zabıta
+1025,Büyükşehir'e aktar,Büyükşehir'e aktar
+1040,İnsan kontrolü,
+1041,Büyükşehir'e aktar,İnsan kontrolü
+1042,İnsan kontrolü,
+1043,İnsan kontrolü,
+1045,İnsan kontrolü,
+1046,İnsan kontrolü,
+1049,Park ve Bahçeler,Park ve Bahçeler
+1051,İnsan kontrolü,
+1054,Zabıta,Zabıta
+1059,Zabıta,Zabıta
+1066,Büyükşehir'e aktar,İnsan kontrolü
+1067,Fen İşleri,Fen İşleri
+1068,Zabıta,Zabıta
+1072,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1074,Zabıta,Zabıta
+1075,İnsan kontrolü,
+1076,İnsan kontrolü,
+1078,Veteriner İşleri,Veteriner İşleri
+1081,İnsan kontrolü,
+1087,Büyükşehir'e aktar,Zabıta
+1089,Park ve Bahçeler,Park ve Bahçeler
+1090,Büyükşehir'e aktar,İnsan kontrolü
+1092,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1097,Fen İşleri,Fen İşleri
+1099,Park ve Bahçeler,Park ve Bahçeler
+1102,Fen İşleri,Fen İşleri
+1106,İnsan kontrolü,
+1110,Mali Hizmetler,Mali Hizmetler
+1114,İnsan kontrolü,
+1118,Mali Hizmetler,Mali Hizmetler
+1122,Mali Hizmetler,Mali Hizmetler
+1123,Mali Hizmetler,İnsan kontrolü
+1124,İnsan kontrolü,
+1128,İnsan kontrolü,
+1129,İnsan kontrolü,
+1130,İnsan kontrolü,
+1132,İnsan kontrolü,
+1135,Veteriner İşleri,Veteriner İşleri
+1147,Temizlik İşleri,Temizlik İşleri
+1148,Zabıta,Zabıta
+1153,İnsan kontrolü,
+1158,Büyükşehir'e aktar,İnsan kontrolü
+1163,İnsan kontrolü,
+1164,İnsan kontrolü,
+1165,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1169,Veteriner İşleri,Veteriner İşleri
+1170,Temizlik İşleri,Temizlik İşleri
+1175,İnsan kontrolü,
+1176,İnsan kontrolü,
+1180,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1182,Büyükşehir'e aktar,Zabıta
+1183,İnsan kontrolü,
+1184,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1186,Temizlik İşleri,Temizlik İşleri
+1187,Veteriner İşleri,Veteriner İşleri
+1188,Temizlik İşleri,Temizlik İşleri
+1191,Park ve Bahçeler,Fen İşleri
+1192,İnsan kontrolü,
+1195,İnsan kontrolü,
+1199,İnsan kontrolü,
+1200,Fen İşleri,Fen İşleri
+1205,Park ve Bahçeler,Park ve Bahçeler
+1208,Veteriner İşleri,Veteriner İşleri
+1212,İnsan kontrolü,
+1226,Kültür ve Sosyal İşler,İnsan kontrolü
+1227,İmar ve Şehircilik,İmar ve Şehircilik
+1231,İnsan kontrolü,
+1232,İnsan kontrolü,
+1233,İnsan kontrolü,
+1237,İnsan kontrolü,
+1238,İnsan kontrolü,
+1241,Zabıta,Zabıta
+1248,İnsan kontrolü,
+1249,Veteriner İşleri,Veteriner İşleri
+1254,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1259,Zabıta,İnsan kontrolü
+1262,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1265,Park ve Bahçeler,Park ve Bahçeler
+1267,İnsan kontrolü,
+1269,Zabıta,İnsan kontrolü
+1270,Zabıta,İnsan kontrolü
+1272,İmar ve Şehircilik,Zabıta
+1275,İmar ve Şehircilik,İmar ve Şehircilik
+1276,İnsan kontrolü,
+1278,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1281,Temizlik İşleri,Temizlik İşleri
+1290,Veteriner İşleri,Veteriner İşleri
+1293,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1328,Temizlik İşleri,Temizlik İşleri
+1333,İnsan kontrolü,
+1335,İnsan kontrolü,
+1336,İnsan kontrolü,
+1337,Fen İşleri,Fen İşleri
+1341,Veteriner İşleri,Veteriner İşleri
+1348,Veteriner İşleri,Veteriner İşleri
+1349,Veteriner İşleri,Veteriner İşleri
+1352,Büyükşehir'e aktar,Büyükşehir'e aktar
+1358,İnsan kontrolü,
+1359,İnsan kontrolü,
+1362,İnsan kontrolü,
+1363,Veteriner İşleri,Veteriner İşleri
+1377,Zabıta,Zabıta
+1378,Veteriner İşleri,Veteriner İşleri
+1395,Park ve Bahçeler,Park ve Bahçeler
+1405,Fen İşleri,Fen İşleri
+1411,İnsan kontrolü,
+1412,Zabıta,Temizlik İşleri
+1418,Veteriner İşleri,Veteriner İşleri
+1419,Fen İşleri,Fen İşleri
+1421,Veteriner İşleri,Veteriner İşleri
+1427,Zabıta,Zabıta
+1430,Veteriner İşleri,Veteriner İşleri
+1435,Veteriner İşleri,Veteriner İşleri
+1443,Büyükşehir'e aktar,İnsan kontrolü
+1465,Zabıta,Zabıta
+1473,Park ve Bahçeler,Park ve Bahçeler
+1474,İnsan kontrolü,
+1488,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1495,Büyükşehir'e aktar,Fen İşleri
+1496,İnsan kontrolü,
+1502,Büyükşehir'e aktar,Büyükşehir'e aktar
+1505,Zabıta,Zabıta
+1507,İnsan kontrolü,
+1513,Zabıta,Zabıta
+1515,Temizlik İşleri,Temizlik İşleri
+1523,İnsan kontrolü,
+1528,Zabıta,Zabıta
+1544,Zabıta,Zabıta
+1549,Zabıta,Zabıta
+1554,İnsan kontrolü,
+1558,İnsan kontrolü,
+1563,Fen İşleri,Fen İşleri
+1564,İnsan kontrolü,
+1566,Fen İşleri,Fen İşleri
+1567,İmar ve Şehircilik,İmar ve Şehircilik
+1570,İnsan kontrolü,
+1571,Zabıta,Zabıta
+1572,Zabıta,Zabıta
+1578,Zabıta,Zabıta
+1582,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1590,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1591,İnsan kontrolü,
+1592,Fen İşleri,Fen İşleri
+1598,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1599,Kültür ve Sosyal İşler,İnsan kontrolü
+1601,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1603,Temizlik İşleri,Temizlik İşleri
+1607,İmar ve Şehircilik,İmar ve Şehircilik
+1612,Fen İşleri,Veteriner İşleri
+1621,Zabıta,Zabıta
+1624,İnsan kontrolü,
+1629,Veteriner İşleri,Veteriner İşleri
+1631,Zabıta,Zabıta
+1632,İnsan kontrolü,
+1636,Veteriner İşleri,Zabıta
+1641,İnsan kontrolü,
+1645,Fen İşleri,Fen İşleri
+1647,İnsan kontrolü,
+1651,Veteriner İşleri,Veteriner İşleri
+1652,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1655,Fen İşleri,Fen İşleri
+1656,İnsan kontrolü,
+1658,Veteriner İşleri,Veteriner İşleri
+1659,Park ve Bahçeler,Park ve Bahçeler
+1661,İnsan kontrolü,
+1662,Park ve Bahçeler,Park ve Bahçeler
+1664,İnsan kontrolü,
+1668,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1669,İnsan kontrolü,
+1675,Park ve Bahçeler,İnsan kontrolü
+1679,Veteriner İşleri,Veteriner İşleri
+1683,Zabıta,Zabıta
+1686,Fen İşleri,Fen İşleri
+1687,İnsan kontrolü,
+1689,İnsan kontrolü,
+1690,Zabıta,Zabıta
+1698,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1703,Park ve Bahçeler,Kültür ve Sosyal İşler
+1706,İnsan kontrolü,
+1707,İnsan kontrolü,
+1710,İnsan kontrolü,
+1711,Zabıta,Zabıta
+1712,İnsan kontrolü,
+1714,Büyükşehir'e aktar,Büyükşehir'e aktar
+1715,Fen İşleri,Fen İşleri
+1716,Veteriner İşleri,Veteriner İşleri
+1722,Büyükşehir'e aktar,Büyükşehir'e aktar
+1723,Büyükşehir'e aktar,İnsan kontrolü
+1724,Kültür ve Sosyal İşler,İnsan kontrolü
+1727,Zabıta,Zabıta
+1750,Zabıta,Zabıta
+1751,Zabıta,Zabıta
+1754,Zabıta,Zabıta
+1755,Zabıta,Zabıta
+1757,Temizlik İşleri,Zabıta
+1758,İnsan kontrolü,
+1759,Zabıta,Zabıta
+1769,İmar ve Şehircilik,İmar ve Şehircilik
+1771,Zabıta,Zabıta
+1772,Büyükşehir'e aktar,Büyükşehir'e aktar
+1781,Fen İşleri,Fen İşleri
+1782,İnsan kontrolü,
+1790,Zabıta,İnsan kontrolü
+1791,Fen İşleri,Temizlik İşleri
+1793,Zabıta,Zabıta
+1796,Zabıta,Zabıta
+1803,İnsan kontrolü,
+1804,Zabıta,Zabıta
+1806,Park ve Bahçeler,Park ve Bahçeler
+1808,İnsan kontrolü,
+1809,İnsan kontrolü,
+1810,İnsan kontrolü,
+1813,İnsan kontrolü,
+1817,Park ve Bahçeler,Park ve Bahçeler
+1821,Park ve Bahçeler,Zabıta
+1823,İnsan kontrolü,
+1834,Veteriner İşleri,Veteriner İşleri
+1836,Temizlik İşleri,İnsan kontrolü
+1848,İnsan kontrolü,
+1851,İmar ve Şehircilik,İmar ve Şehircilik
+1853,Fen İşleri,Fen İşleri
+1875,İnsan kontrolü,
+1877,İnsan kontrolü,
+1883,Park ve Bahçeler,Kültür ve Sosyal İşler
+1884,Veteriner İşleri,Veteriner İşleri
+1886,İnsan kontrolü,
+1887,Zabıta,Zabıta
+1889,Temizlik İşleri,Temizlik İşleri
+1893,İnsan kontrolü,
+1895,İnsan kontrolü,
+1897,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1899,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1901,Veteriner İşleri,Veteriner İşleri
+1905,Fen İşleri,Fen İşleri
+1907,Park ve Bahçeler,Park ve Bahçeler
+1910,Temizlik İşleri,Temizlik İşleri
+1914,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1922,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1925,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1927,İnsan kontrolü,
+1929,Zabıta,Zabıta
+1930,Veteriner İşleri,Veteriner İşleri
+1935,Kültür ve Sosyal İşler,İnsan kontrolü
+1942,Fen İşleri,İnsan kontrolü
+1944,Park ve Bahçeler,Park ve Bahçeler
+1950,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1953,Temizlik İşleri,Temizlik İşleri
+1955,Veteriner İşleri,Veteriner İşleri
+1959,Veteriner İşleri,İnsan kontrolü
+1962,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1965,İnsan kontrolü,
+1967,İnsan kontrolü,
+1970,İnsan kontrolü,
+1973,İnsan kontrolü,
+1975,İnsan kontrolü,
+1978,Fen İşleri,Kültür ve Sosyal İşler
+1982,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+1983,Veteriner İşleri,Veteriner İşleri
+1988,İnsan kontrolü,
+1996,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2000,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2008,İnsan kontrolü,
+2011,İnsan kontrolü,
+2012,Veteriner İşleri,Veteriner İşleri
+2015,Zabıta,Zabıta
+2024,Temizlik İşleri,Temizlik İşleri
+2029,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2031,Fen İşleri,Fen İşleri
+2033,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2035,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2039,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2044,Park ve Bahçeler,Park ve Bahçeler
+2049,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2052,Veteriner İşleri,Veteriner İşleri
+2056,İnsan kontrolü,
+2059,Zabıta,Zabıta
+2062,Veteriner İşleri,Veteriner İşleri
+2063,Veteriner İşleri,Veteriner İşleri
+2069,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2072,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2077,İmar ve Şehircilik,İmar ve Şehircilik
+2081,İnsan kontrolü,
+2094,Fen İşleri,Fen İşleri
+2097,İnsan kontrolü,
+2102,İnsan kontrolü,
+2105,Veteriner İşleri,Veteriner İşleri
+2106,Veteriner İşleri,İnsan kontrolü
+2107,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2110,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2111,Veteriner İşleri,Veteriner İşleri
+2114,Veteriner İşleri,Veteriner İşleri
+2117,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2121,Büyükşehir'e aktar,Büyükşehir'e aktar
+2128,İmar ve Şehircilik,Zabıta
+2134,Temizlik İşleri,Temizlik İşleri
+2137,İmar ve Şehircilik,İmar ve Şehircilik
+2138,Park ve Bahçeler,Park ve Bahçeler
+2140,Veteriner İşleri,Veteriner İşleri
+2143,İnsan kontrolü,
+2144,Temizlik İşleri,Temizlik İşleri
+2147,İnsan kontrolü,
+2149,Zabıta,Zabıta
+2150,Temizlik İşleri,Temizlik İşleri
+2158,İnsan kontrolü,
+2160,Zabıta,Zabıta
+2161,Park ve Bahçeler,Park ve Bahçeler
+2170,İnsan kontrolü,
+2171,İnsan kontrolü,
+2180,Veteriner İşleri,Veteriner İşleri
+2185,İnsan kontrolü,
+2188,Fen İşleri,Fen İşleri
+2196,Park ve Bahçeler,Park ve Bahçeler
+2216,İnsan kontrolü,
+2220,Fen İşleri,Fen İşleri
+2226,Fen İşleri,Fen İşleri
+2228,İnsan kontrolü,
+2232,Park ve Bahçeler,Park ve Bahçeler
+2238,İnsan kontrolü,
+2239,Mali Hizmetler,Mali Hizmetler
+2245,İnsan kontrolü,
+2247,Park ve Bahçeler,İnsan kontrolü
+2249,Fen İşleri,Fen İşleri
+2254,İnsan kontrolü,
+2259,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2262,İnsan kontrolü,
+2264,Büyükşehir'e aktar,Büyükşehir'e aktar
+2265,İnsan kontrolü,
+2273,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2295,Zabıta,Zabıta
+2298,Veteriner İşleri,Veteriner İşleri
+2301,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2305,Park ve Bahçeler,Park ve Bahçeler
+2309,Temizlik İşleri,Temizlik İşleri
+2315,Park ve Bahçeler,Park ve Bahçeler
+2316,Zabıta,Zabıta
+2322,Temizlik İşleri,Temizlik İşleri
+2323,Zabıta,Zabıta
+2326,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2333,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2335,Veteriner İşleri,Veteriner İşleri
+2343,İnsan kontrolü,
+2346,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2349,Fen İşleri,Fen İşleri
+2354,Zabıta,Zabıta
+2359,Fen İşleri,İnsan kontrolü
+2361,Veteriner İşleri,Veteriner İşleri
+2381,Veteriner İşleri,Veteriner İşleri
+2384,Zabıta,İnsan kontrolü
+2387,Veteriner İşleri,Veteriner İşleri
+2390,İnsan kontrolü,
+2393,İnsan kontrolü,
+2395,Fen İşleri,Fen İşleri
+2398,İnsan kontrolü,
+2401,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2402,İnsan kontrolü,
+2405,Park ve Bahçeler,İnsan kontrolü
+2412,Park ve Bahçeler,Fen İşleri
+2414,Temizlik İşleri,İnsan kontrolü
+2416,İnsan kontrolü,
+2417,Park ve Bahçeler,Park ve Bahçeler
+2418,Park ve Bahçeler,İnsan kontrolü
+2419,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2420,İnsan kontrolü,
+2426,Temizlik İşleri,Temizlik İşleri
+2428,Temizlik İşleri,Temizlik İşleri
+2431,İnsan kontrolü,
+2439,Park ve Bahçeler,Park ve Bahçeler
+2440,Veteriner İşleri,Veteriner İşleri
+2442,Park ve Bahçeler,Park ve Bahçeler
+2446,Veteriner İşleri,Veteriner İşleri
+2450,Zabıta,Zabıta
+2452,Park ve Bahçeler,İnsan kontrolü
+2456,Temizlik İşleri,Temizlik İşleri
+2458,Park ve Bahçeler,Park ve Bahçeler
+2462,İnsan kontrolü,
+2463,İmar ve Şehircilik,İmar ve Şehircilik
+2465,İnsan kontrolü,
+2467,Park ve Bahçeler,İnsan kontrolü
+2475,Fen İşleri,Büyükşehir'e aktar
+2478,İnsan kontrolü,
+2480,İnsan kontrolü,
+2481,İnsan kontrolü,
+2483,İnsan kontrolü,
+2486,Zabıta,Zabıta
+2488,Fen İşleri,Fen İşleri
+2489,İnsan kontrolü,
+2491,Veteriner İşleri,İnsan kontrolü
+2494,Temizlik İşleri,Temizlik İşleri
+2498,İnsan kontrolü,
+2503,Zabıta,Zabıta
+2510,Veteriner İşleri,Veteriner İşleri
+2519,Temizlik İşleri,Temizlik İşleri
+2524,Zabıta,Zabıta
+2528,İnsan kontrolü,
+2530,Zabıta,Zabıta
+2533,İnsan kontrolü,
+2536,Zabıta,Zabıta
+2538,Veteriner İşleri,Veteriner İşleri
+2546,Park ve Bahçeler,İnsan kontrolü
+2551,Park ve Bahçeler,Park ve Bahçeler
+2552,Park ve Bahçeler,Park ve Bahçeler
+2553,Veteriner İşleri,Veteriner İşleri
+2556,İnsan kontrolü,
+2557,Fen İşleri,Fen İşleri
+2559,Zabıta,Zabıta
+2564,Fen İşleri,Fen İşleri
+2566,Temizlik İşleri,Temizlik İşleri
+2568,İnsan kontrolü,
+2578,Büyükşehir'e aktar,Zabıta
+2583,Veteriner İşleri,Veteriner İşleri
+2584,Fen İşleri,Fen İşleri
+2590,Veteriner İşleri,Veteriner İşleri
+2593,Büyükşehir'e aktar,Fen İşleri
+2596,Veteriner İşleri,Veteriner İşleri
+2617,Zabıta,Zabıta
+2618,İnsan kontrolü,
+2624,Veteriner İşleri,Veteriner İşleri
+2625,Fen İşleri,Fen İşleri
+2626,Zabıta,Zabıta
+2634,Zabıta,Zabıta
+2643,Fen İşleri,İnsan kontrolü
+2644,Büyükşehir'e aktar,Büyükşehir'e aktar
+2645,Veteriner İşleri,Veteriner İşleri
+2646,İnsan kontrolü,
+2651,İnsan kontrolü,
+2655,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2664,İmar ve Şehircilik,İmar ve Şehircilik
+2669,İnsan kontrolü,
+2672,İnsan kontrolü,
+2674,Veteriner İşleri,Veteriner İşleri
+2677,Zabıta,Zabıta
+2684,Temizlik İşleri,Temizlik İşleri
+2685,Park ve Bahçeler,Park ve Bahçeler
+2688,Park ve Bahçeler,Park ve Bahçeler
+2692,İnsan kontrolü,
+2696,İnsan kontrolü,
+2700,Veteriner İşleri,Veteriner İşleri
+2703,Park ve Bahçeler,Park ve Bahçeler
+2709,Temizlik İşleri,Temizlik İşleri
+2710,Veteriner İşleri,Veteriner İşleri
+2720,İnsan kontrolü,
+2722,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2723,Veteriner İşleri,Veteriner İşleri
+2725,Veteriner İşleri,Veteriner İşleri
+2745,Zabıta,Zabıta
+2747,Veteriner İşleri,Veteriner İşleri
+2748,Veteriner İşleri,Veteriner İşleri
+2753,İnsan kontrolü,
+2760,Veteriner İşleri,Veteriner İşleri
+2761,Veteriner İşleri,Veteriner İşleri
+2767,Temizlik İşleri,Temizlik İşleri
+2769,Zabıta,Zabıta
+2771,İnsan kontrolü,
+2772,Temizlik İşleri,Temizlik İşleri
+2773,Park ve Bahçeler,Park ve Bahçeler
+2778,İnsan kontrolü,
+2784,Büyükşehir'e aktar,Fen İşleri
+2786,İnsan kontrolü,
+2789,Fen İşleri,Fen İşleri
+2801,Mali Hizmetler,Mali Hizmetler
+2815,Veteriner İşleri,Veteriner İşleri
+2816,İnsan kontrolü,
+2818,İmar ve Şehircilik,İmar ve Şehircilik
+2831,İnsan kontrolü,
+2834,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+2837,Veteriner İşleri,Veteriner İşleri
+2841,İnsan kontrolü,
+2842,Veteriner İşleri,Veteriner İşleri
+2850,Zabıta,Zabıta
+2854,Mali Hizmetler,İnsan kontrolü
+2858,Zabıta,Zabıta
+2859,Veteriner İşleri,Veteriner İşleri
+2860,Park ve Bahçeler,Park ve Bahçeler
+2866,İnsan kontrolü,
+2868,Veteriner İşleri,Veteriner İşleri
+2872,Park ve Bahçeler,Park ve Bahçeler
+2877,Veteriner İşleri,Veteriner İşleri
+2878,İnsan kontrolü,
+2881,Park ve Bahçeler,İnsan kontrolü
+2885,İnsan kontrolü,
+2891,Mali Hizmetler,Mali Hizmetler
+2898,Veteriner İşleri,Veteriner İşleri
+2899,Fen İşleri,Fen İşleri
+2906,Fen İşleri,Fen İşleri
+2913,Veteriner İşleri,Veteriner İşleri
+2914,Fen İşleri,Fen İşleri
+2915,İnsan kontrolü,
+2918,İnsan kontrolü,
+2922,Fen İşleri,Fen İşleri
+2955,İnsan kontrolü,
+2965,Fen İşleri,Fen İşleri
+2967,Zabıta,Zabıta
+2970,Fen İşleri,Büyükşehir'e aktar
+2971,Fen İşleri,Fen İşleri
+2975,Büyükşehir'e aktar,Büyükşehir'e aktar
+2982,İnsan kontrolü,
+2996,Temizlik İşleri,Temizlik İşleri
+2997,Fen İşleri,Fen İşleri
+2999,Büyükşehir'e aktar,Büyükşehir'e aktar
+3006,İnsan kontrolü,
+3007,İnsan kontrolü,
+3008,İnsan kontrolü,
+3036,İmar ve Şehircilik,İnsan kontrolü
+3038,İnsan kontrolü,
+3040,Fen İşleri,Fen İşleri
+3041,İnsan kontrolü,
+3048,Fen İşleri,Fen İşleri
+3053,İnsan kontrolü,
+3073,Büyükşehir'e aktar,Büyükşehir'e aktar
+3074,Fen İşleri,Fen İşleri
+3075,Büyükşehir'e aktar,Büyükşehir'e aktar
+3077,İnsan kontrolü,
+3079,Park ve Bahçeler,Zabıta
+3081,İnsan kontrolü,
+3082,Temizlik İşleri,Temizlik İşleri
+3084,İmar ve Şehircilik,İmar ve Şehircilik
+3085,Büyükşehir'e aktar,Büyükşehir'e aktar
+3086,Büyükşehir'e aktar,Büyükşehir'e aktar
+3106,Park ve Bahçeler,Park ve Bahçeler
+3109,İmar ve Şehircilik,İmar ve Şehircilik
+3112,Veteriner İşleri,Veteriner İşleri
+3113,Büyükşehir'e aktar,Büyükşehir'e aktar
+3115,İnsan kontrolü,
+3125,Kültür ve Sosyal İşler,İnsan kontrolü
+3126,İnsan kontrolü,
+3128,Kültür ve Sosyal İşler,İnsan kontrolü
+3135,Temizlik İşleri,Temizlik İşleri
+3138,İnsan kontrolü,
+3139,Park ve Bahçeler,Park ve Bahçeler
+3141,Büyükşehir'e aktar,Büyükşehir'e aktar
+3142,İnsan kontrolü,
+3144,İnsan kontrolü,
+3169,Veteriner İşleri,Veteriner İşleri
+3171,Fen İşleri,Fen İşleri
+3175,İnsan kontrolü,
+3192,İnsan kontrolü,
+3196,Veteriner İşleri,Veteriner İşleri
+3200,İnsan kontrolü,
+3201,Büyükşehir'e aktar,İnsan kontrolü
+3203,İnsan kontrolü,
+3205,İnsan kontrolü,
+3207,Veteriner İşleri,Veteriner İşleri
+3211,Büyükşehir'e aktar,Büyükşehir'e aktar
+3212,Fen İşleri,Fen İşleri
+3213,Büyükşehir'e aktar,Büyükşehir'e aktar
+3234,Veteriner İşleri,Veteriner İşleri
+3240,İnsan kontrolü,
+3246,Park ve Bahçeler,Park ve Bahçeler
+3249,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+3274,Büyükşehir'e aktar,Büyükşehir'e aktar
+3275,İnsan kontrolü,
+3286,Büyükşehir'e aktar,Büyükşehir'e aktar
+3293,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+3299,Büyükşehir'e aktar,Büyükşehir'e aktar
+3301,Büyükşehir'e aktar,İnsan kontrolü
+3312,Büyükşehir'e aktar,Büyükşehir'e aktar
+3313,Zabıta,Zabıta
+3321,Park ve Bahçeler,Park ve Bahçeler
+3323,İnsan kontrolü,
+3324,İnsan kontrolü,
+3326,İnsan kontrolü,
+3327,Büyükşehir'e aktar,İnsan kontrolü
+3328,Kültür ve Sosyal İşler,Kültür ve Sosyal İşler
+3330,Büyükşehir'e aktar,İnsan kontrolü
