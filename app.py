@@ -36,7 +36,10 @@ def get_detector() -> IncidentDetector:
 
 
 def show_result(result) -> None:
-    if result.department == HUMAN_REVIEW:
+    if result.topics:
+        st.warning(f"**{HUMAN_REVIEW}**: Mesajda birden fazla sorun var. "
+                   f"İlgili birimler: **{', '.join(result.topics)}**")
+    elif result.department == HUMAN_REVIEW:
         st.warning(f"**{HUMAN_REVIEW}**: Şikayet belirsiz ya da model yeterince emin değil, bir görevli bakacak.")
     else:
         st.success(f"Yönlendirilen birim: **{result.department}**")
@@ -147,7 +150,7 @@ def analysis_tab(store: ComplaintStore) -> None:
         st.caption(f"Her sütun bir ilçenin şikayetlerinin dağılımıdır. En az {MIN_DISTRICT_TOTAL} şikayeti "
                    "olan ilçeler gösterilir. Birimler model tahminidir ve hata içerir. "
                    "Model bu şikayetlerin çoğuyla eğitildiği için otomatik yönlenme burada yüksek görünür, "
-                   "ayrı test setinde %86'dir. "
+                   "ayrı test setinde %85'tir. "
                    "Veri seti ilçelerin tamamını temsil etmeyebilir.")
 
 

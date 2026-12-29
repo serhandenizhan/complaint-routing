@@ -1,0 +1,34 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from departments import HUMAN_REVIEW
+from router import Router
+from topics import split_message
+
+
+@pytest.fixture(scope="module")
+def router():
+    return Router.load()
+
+
+def test_two_problems_go_to_a_person_with_both_departments(router):
+    result = router.route("Çöpler alınmıyor, ayrıca sokak lambası da yanmıyor")
+    assert result.department == HUMAN_REVIEW
+    assert set(result.topics) == {"Temizlik İşleri", "Fen İşleri"}
+
+
+@pytest.mark.parametrize("text, department", [
+    ("Çöpler toplanmıyor, ayrıca konteyner de kırık", "Temizlik İşleri"),
+    ("Köpekler hem çocukları kovalıyor hem de gece havlıyor", "Veteriner İşleri"),
+])
+def test_two_complaints_for_one_department_are_routed(router, text, department):
+    result = router.route(text)
+    assert result.department == department
+    assert result.topics == []
+
+
+def test_long_story_is_not_split_at_every_sentence():
+    assert len(split_message("Yol bozuk. " + "Araba çukura girdi. " * 12)) == 1

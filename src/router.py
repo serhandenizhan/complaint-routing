@@ -7,6 +7,7 @@ import joblib
 from departments import HUMAN_REVIEW
 from ensemble import SPELLING_PATH, EnsembleModel
 from preprocess import clean_text
+from topics import find_departments
 
 CONFIDENCE_THRESHOLD = 0.60   # Altında kalan şikayete insan bakar
 CANDIDATE_WORDS = 12           # Açıklama için iki modelle denenecek en fazla kelime
@@ -17,6 +18,7 @@ class RoutingResult:
     department: str                       # Gideceği yer (birim ya da insan kontrolü)
     confidence: float                     # Modelin en güçlü tahminine güveni
     ranking: list[tuple[str, float]]      # En olası üç sonuç
+    topics: list[str]                     # Mesajda iki ayrı sorun varsa ilgili birimler
     key_words: list[str]                  # Kararı en çok destekleyen kelimeler
 
 
@@ -42,10 +44,13 @@ class Router:
         confidence = float(probabilities[best])
         sure = confidence >= CONFIDENCE_THRESHOLD
         # Belirsiz şikayetler ayrı bir sınıf: model "bu hiçbir birime ait değil" de diyebilir
+        topics = find_departments(text, self, CONFIDENCE_THRESHOLD)
+        two_problems = len(topics) > 1        # Tek birime gönderilirse öbür sorun kaybolur
         return RoutingResult(
-            department=self.classes[best] if sure else HUMAN_REVIEW,
+            department=self.classes[best] if sure and not two_problems else HUMAN_REVIEW,
             confidence=confidence,
             ranking=[(self.classes[i], float(probabilities[i])) for i in order[:3]],
+            topics=topics if two_problems else [],
             key_words=self._key_words(cleaned, best, confidence) if explain else [],
         )
 

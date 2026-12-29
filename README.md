@@ -10,17 +10,17 @@ The prototype is feature complete: routing, incident detection and an analysis d
 
 - Source: `erenfazlioglu/sikayetler` on Hugging Face, 3,336 Turkish complaints about Ankara municipalities. The dataset page states no license and the texts contain personal details, so `data/` must not be redistributed.
 - The original labels are not used as targets. They describe topics, not departments, and some identical texts carry different labels.
-- `labels/` holds department decisions by row id, without texts. `mock/` holds hand-written sentences.
+- `labels/` holds department decisions by row id, without texts. `mock/` holds synthetic sentences.
 - `src/build_datasets.py` combines them into `data/processed/train.csv` and `test.csv`.
 
-Training set, 5,502 rows (`source` column):
+Training set, 6,112 rows (`source` column):
 
 | Source | Rows | Origin |
 |---|---|---|
 | `rule` | 1,785 | Real complaints labeled by keyword rules. Labels in `labels/corrections.csv` were fixed or removed after a manual check. |
 | `model` | 769 | Real complaints the rules could not label. For departments, Claude and Gemini read them separately and only matching answers were kept. The 240 unclear complaints were labeled by Claude alone. |
 | `title` | 2,554 | The first words of the same real complaints, so the model also learns short text. |
-| `mock_*` | 394 | Hand-written sentences for rare departments and everyday wording. |
+| `mock_*` | 1,004 | Synthetic sentences for rare departments and everyday wording. See "Synthetic sentences". |
 
 Test set: 314 real complaints, 293 with a department and 21 unclear. `label_source` shows who decided each label: 86 `human`, 7 `human_corrected`, 1 `human_unsure`, 220 `claude` (not reviewed by a person). No test complaint is in the training set, and no mock sentence is in the test set.
 
@@ -29,6 +29,13 @@ Test set: 314 real complaints, 293 with a department and 21 unclear. `label_sour
 - First round: a person labeled 50 test complaints without seeing the suggestions; 40 matched (Cohen's kappa 0.77).
 - Claude and Gemini labeled the same 868 complaints separately: 87.9% agreement, kappa 0.86. Agreement between two models does not prove that a label is correct.
 - Second round: a person judged 30 test complaints without seeing the answers. Of the 14 where the models agreed, the person agreed on 11. Three decisions were changed later, after the reasons were discussed; the reported figure is the blind one.
+
+### Synthetic sentences
+
+- 394 rows from the earlier versions, written by Claude.
+- `mock_daily`, 336 rows written by Claude for the fourth version. 56 of them are contrast sentences: a word such as "park" or "durak" appears, but the problem belongs to another department.
+- `mock_gemini`, 234 rows written by Gemini from the department descriptions only. 6 of the original 240 were left out as near copies or unclear.
+- `mock_exam`, 40 rows from the first closed exam, prepared with an AI tool by a friend, with a few sentences written by hand. The exam was used up when its results were read, so no score is reported on it any more.
 
 ## Model
 
@@ -45,7 +52,7 @@ When they disagree, the average confidence drops. A complaint goes to a person w
 
 ### Model choice
 
-The model and the threshold were chosen with 3-fold cross-validation on the training data, before the test set was opened. Validation labels come mostly from rules and models, so these figures are for comparison only. The 62 `mock_hard` and 83 `mock_live` sentences were added after this comparison.
+The model and the threshold were chosen with 3-fold cross-validation on the training data, before the test set was opened. Validation labels come mostly from rules and models, so these figures are for comparison only. Sentences added for later versions are not part of this comparison.
 
 | Model | Validation macro F1 |
 |---|---|
@@ -83,7 +90,7 @@ Limits:
 - On the 84 human-checked complaints with a department, macro F1 rose from 0.810 to 0.858. These include the hardest cases, but the lower score also shows that the overall figure may be optimistic.
 - 6 of the 21 unclear test complaints were still sent to a department.
 
-### Third version (current)
+### Third version
 
 Live trials of the second version showed weak spots: careless spelling, requests to meet an official, and traffic lights. The third version adds the spelling step and 83 mock sentences (`mock_live`), which also cover power, gas and internet cuts (not municipal) and blocked sidewalks. The averaging and the 0.60 threshold did not change.
 
@@ -103,19 +110,63 @@ Test set, opened after each version was fixed:
 | Second | 0.932 | 0.931 | 84.6% | 97.2% | 13 |
 | Third | 0.928 | 0.926 | 85.7% | 96.4% | 16 |
 
-The third version is slightly behind on well-written complaints. Its gain is in careless text. The test set has now been scored in four rounds; no round changed a setting after seeing the result.
+The third version is slightly behind on well-written complaints. Its gain is in careless text. No setting was changed after seeing a test result.
+
+### Fourth version (current)
+
+The fourth version adds 610 synthetic sentences and the check for messages with two problems. The spelling step, the averaging and the 0.60 threshold did not change.
+
+Validation on the same two folds, real complaints only:
+
+| Validation text | Macro F1, third | Macro F1, fourth | Routed, third | Routed, fourth |
+|---|---|---|---|---|
+| Full complaint | 0.933 | 0.947 | 92.7% | 93.1% |
+| Full complaint, careless | 0.925 | 0.940 | 92.0% | 92.6% |
+| Title only | 0.881 | 0.880 | 87.3% | 88.0% |
+| Title only, careless | 0.867 | 0.865 | 85.8% | 86.4% |
+
+Test set, model only (without the two-problem check):
+
+| Version | Accuracy | Macro F1 | Routed automatically | Correct when routed | Wrongly routed |
+|---|---|---|---|---|---|
+| Third | 0.928 | 0.926 | 85.7% | 96.4% | 16 |
+| Fourth | 0.925 | 0.922 | 87.0% | 97.3% | 14 |
+
+The difference in macro F1 is within chance: the 95% bootstrap interval of the change is -0.022 to 0.014. Wrongly routed includes 7 of the 21 unclear complaints in both versions. The test set has now been scored in five rounds, so small differences should not be read as progress.
+
+Contrast check: 24 sentences in which a word points to the wrong department. They were written by Claude together with the training contrast sentences and kept out of training, so this is not an independent exam.
+
+| Version | Correct | Sent to a person | Wrong department |
+|---|---|---|---|
+| Third | 12 | 6 | 6 |
+| Fourth | 17 | 5 | 2 |
+
+Known weak spot: figurative wording. "cadde yüzme havuzu gibi oldu" (the street turned into a swimming pool) goes to Kültür ve Sosyal İşler with 100% confidence.
 
 ### Short sentences
 
-`mock/demo_sentences.csv` has 160 short everyday sentences that are not in the training data. They were written by Claude and are reported separately from the test set. Set A was used while improving the data, set B was opened once at the end. With the second version, 60 of the 72 complaints in set B were routed, all correctly, and 1 of 8 unclear sentences was sent to a department. With the third version, 63 were routed, all correctly, and 1 of 8 unclear sentences was sent to a department.
+`mock/demo_sentences.csv` has 160 short everyday sentences that are not in the training data. They were written by Claude and are reported separately from the test set. Set A was used while improving the data, set B was opened once at the end. With the second version, 60 of the 72 complaints in set B were routed, all correctly, and 1 of 8 unclear sentences was sent to a department. With the third version, 63 were routed, all correctly, and 1 of 8 unclear sentences was sent to a department. With the fourth, 65 were routed, all correctly, and no unclear sentence was sent to a department. In set A, the fourth version made one mistake, the figurative sentence above.
 
-A further 48 sentences, mostly with careless spelling, were also written by Claude. Of the 38 with a department, the second version routed 25 (24 correctly) and the third 33 (32 correctly). The last improvements were made after both sets had been read, so for the third version they are no longer independent exams.
+A further 48 sentences, mostly with careless spelling, were also written by Claude. Of the 38 with a department, the second version routed 25 (24 correctly) and the third 33 (32 correctly) and the fourth 34 (all correctly). The later improvements were made after both sets had been read, so for the third and fourth versions they are no longer independent exams.
 
 ## Architecture
 
 `app.py` (screen) -> `src/router.py` (threshold and key words) -> `src/spelling.py` (repairs spelling) -> `src/preprocess.py` (hides place names) -> `src/ensemble.py` (average) -> TF-IDF and `src/berturk.py`.
 
 Key words are found by removing each word in turn and measuring the drop in confidence. In long complaints, TF-IDF first picks 12 candidate words to keep the answer fast.
+
+## Messages with two problems
+
+`src/topics.py` splits a message at connecting words such as "ayrıca" and "bir de". Messages of up to 25 words are also split at the end of sentences. Each part goes through the model. If the parts point to different departments with at least 0.60 confidence, the message goes to a person together with the names of those departments.
+
+| Check | Result |
+|---|---|
+| 16 new two-problem sentences: sent to a person | 13 (11 without this step) |
+| 16 new two-problem sentences: both departments named | 10 |
+| 16 new sentences with two complaints for one department: stopped by mistake | 0 |
+| 293 test complaints: stopped although the model was right | 5 |
+
+The 32 sentences were written by Claude and opened after the rule was fixed. Two problems joined only by a comma or "ve" are usually missed.
 
 ## Incident detection
 
@@ -127,8 +178,8 @@ The threshold is the one that finds the most incidents while keeping false alarm
 
 | Topics | Incidents found | False alarms |
 |---|---|---|
-| Used to choose the threshold (8) | 99.6% | 2.1% |
-| Other topics (6) | 98.9% | 0% |
+| Used to choose the threshold (8) | 99.6% | 2.5% |
+| Other topics (6) | 98.3% | 0% |
 
 Each topic is tried 30 times with different unrelated complaints. With the earlier 8 tries, a single false alarm was enough to move the threshold and lose a topic. When two thresholds find the same share of incidents, the one with fewer false alarms wins. An earlier version chose the threshold on four topics and found 75% on four others; those topics are now part of the selection set.
 
