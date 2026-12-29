@@ -3,11 +3,10 @@ import numpy as np
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from berturk import MAX_LENGTH, BerturkModel
+from berturk import BASE_MODEL, MAX_LENGTH, BerturkModel
 from ensemble import BERTURK_PATH
 from evaluate import load_sets
 
-MODEL_NAME = "dbmdz/bert-base-turkish-cased"
 SEED, EPOCHS, BATCH_SIZE, LEARNING_RATE = 42, 3, 16, 3e-5
 
 
@@ -30,9 +29,9 @@ def train_berturk(texts, labels) -> BerturkModel:
     classes = sorted(set(labels))
     targets = torch.tensor([classes.index(label) for label in labels])
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
     network = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_NAME, num_labels=len(classes), id2label=dict(enumerate(classes)),
+        BASE_MODEL, num_labels=len(classes), id2label=dict(enumerate(classes)),
         label2id={name: i for i, name in enumerate(classes)})
 
     # Az örnekli birimlerin hatası daha pahalı olsun

@@ -1,11 +1,14 @@
-"""Train the TF-IDF half of the routing model."""
+"""Train the TF-IDF half of the routing model and collect the known spellings."""
 import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
+from transformers import AutoTokenizer
 
-from ensemble import TFIDF_PATH
+from berturk import BASE_MODEL
+from ensemble import SPELLING_PATH, TFIDF_PATH
 from evaluate import load_sets
+from spelling import SpellingFixer
 
 
 def build_model():
@@ -23,7 +26,8 @@ def main() -> None:
     train, _ = load_sets()
     TFIDF_PATH.parent.mkdir(exist_ok=True)
     joblib.dump(build_model().fit(train["clean"], train["label"]), TFIDF_PATH)
-    print(f"saved {TFIDF_PATH}")
+    joblib.dump(SpellingFixer(train["text"], AutoTokenizer.from_pretrained(BASE_MODEL)), SPELLING_PATH)
+    print(f"saved {TFIDF_PATH} and {SPELLING_PATH}")
 
 
 if __name__ == "__main__":

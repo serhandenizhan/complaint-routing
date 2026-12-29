@@ -7,6 +7,7 @@ from evaluate import ROOT
 
 TFIDF_PATH = ROOT / "models/tfidf.joblib"
 BERTURK_PATH = ROOT / "models/berturk"
+SPELLING_PATH = ROOT / "models/spelling.joblib"
 
 
 class EnsembleModel:
@@ -19,7 +20,7 @@ class EnsembleModel:
 
     @classmethod
     def load(cls) -> "EnsembleModel":
-        for path in (TFIDF_PATH, BERTURK_PATH):
+        for path in (TFIDF_PATH, BERTURK_PATH, SPELLING_PATH):
             if not path.exists():
                 raise FileNotFoundError(f"{path} is missing. See 'Usage' in README.md.")
         return cls(joblib.load(TFIDF_PATH), BerturkModel.load(BERTURK_PATH))

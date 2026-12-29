@@ -6,19 +6,19 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 from departments import DEPARTMENTS, HUMAN_REVIEW
-from ensemble import EnsembleModel
 from evaluate import ROOT, department_guess, load_sets, score_departments, score_routing
-from preprocess import clean_text
-from router import CONFIDENCE_THRESHOLD
+from router import CONFIDENCE_THRESHOLD, Router
 
 
 def main() -> None:
     _, test = load_sets()
-    ensemble = EnsembleModel.load()
+    router = Router.load()
+    ensemble = router.model
+    cleaned = test["text"].map(router.clean)
     models = {"TF-IDF": ensemble.tfidf, "BERTurk": ensemble.berturk, "Average": ensemble}
     names, by_department = list(DEPARTMENTS.values()), {}
     for name, model in models.items():
-        probabilities = model.predict_proba(test["clean"])
+        probabilities = model.predict_proba(cleaned)
         print(name, score_departments(test["label"], probabilities, model.classes_),
               score_routing(test["label"], probabilities, model.classes_, CONFIDENCE_THRESHOLD))
         known = test["label"] != HUMAN_REVIEW
@@ -28,7 +28,7 @@ def main() -> None:
 
     demo = pd.read_csv(ROOT / "mock/demo_sentences.csv")
     for name, group in demo.groupby("set"):
-        probabilities = ensemble.predict_proba(group["text"].map(clean_text))
+        probabilities = ensemble.predict_proba(group["text"].map(router.clean))
         print(f"demo {name}", score_routing(group["label"], probabilities, ensemble.classes_,
                                             CONFIDENCE_THRESHOLD))
 

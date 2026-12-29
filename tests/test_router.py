@@ -46,3 +46,22 @@ def test_model_order_mismatch_is_rejected(router):
 
     with pytest.raises(ValueError):
         EnsembleModel(router.model.tfidf, OtherModel())
+
+
+@pytest.mark.parametrize("text, department", [
+    ("copler alinmio", "Temizlik İşleri"),
+    ("trafik isiklari calismiyor", "Büyükşehir'e aktar"),
+    ("Başkanla görüşmek istiyorum", HUMAN_REVIEW),
+])
+def test_weak_spots_found_in_live_trials(router, text, department):
+    assert router.route(text).department == department
+
+
+@pytest.mark.parametrize("text, department", [
+    ("Elektrikler gitti", HUMAN_REVIEW),           # Elektrik belediyenin işi değil
+    ("Sular gitti", "Büyükşehir'e aktar"),
+    ("Kafe masaları kaldırımı kapatmış", "Zabıta"),
+    ("Kaldırım taşları kırılmış", "Fen İşleri"),
+])
+def test_similar_words_different_departments(router, text, department):
+    assert router.route(text).department == department

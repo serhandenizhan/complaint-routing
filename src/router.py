@@ -2,8 +2,10 @@
 import re
 from dataclasses import dataclass
 
+import joblib
+
 from departments import HUMAN_REVIEW
-from ensemble import EnsembleModel
+from ensemble import SPELLING_PATH, EnsembleModel
 from preprocess import clean_text
 
 CONFIDENCE_THRESHOLD = 0.60   # Altında kalan şikayete insan bakar
@@ -19,16 +21,21 @@ class RoutingResult:
 
 
 class Router:
-    def __init__(self, model):
+    def __init__(self, model, spelling):
         self.model = model
+        self.spelling = spelling
         self.classes = list(model.classes_)
 
     @classmethod
     def load(cls) -> "Router":
-        return cls(EnsembleModel.load())
+        return cls(EnsembleModel.load(), joblib.load(SPELLING_PATH))
+
+    def clean(self, text: str) -> str:
+        # Önce yazım düzelir, sonra yer adları gizlenir
+        return clean_text(self.spelling.fix(text))
 
     def route(self, text: str, explain: bool = True) -> RoutingResult:
-        cleaned = clean_text(text)
+        cleaned = self.clean(text)
         probabilities = self.model.predict_proba([cleaned])[0]
         order = probabilities.argsort()[::-1]
         best = order[0]

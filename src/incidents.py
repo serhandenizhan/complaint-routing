@@ -7,7 +7,6 @@ from sentence_transformers import SentenceTransformer
 from sklearn.cluster import AgglomerativeClustering
 
 from evaluate import department_guess
-from preprocess import clean_text
 from router import Router
 
 MODEL_NAME = "emrecan/bert-base-turkish-cased-mean-nli-stsb-tr"
@@ -31,13 +30,19 @@ class IncidentDetector:
         self.router = router
         self.encoder = SentenceTransformer(MODEL_NAME, device="cpu")
 
+    def embed(self, texts: list[str]) -> np.ndarray:
+        """Join sentence meaning and department probabilities into one vector per complaint."""
+        meaning = self.encoder.encode(texts, normalize_embeddings=True)
+        departments = self.router.model.predict_proba([self.router.clean(t) for t in texts])
+        departments = departments / np.linalg.norm(departments, axis=1, keepdims=True)
+        # Karekök: iki vektör çarpılınca ağırlıklar tam %85 ve %15 olur
+        return np.hstack([np.sqrt(1 - DEPARTMENT_WEIGHT) * meaning,
+                          np.sqrt(DEPARTMENT_WEIGHT) * departments])
+
     def similarity(self, texts: list[str]) -> np.ndarray:
         """Return one score per pair: how close are the meanings and the likely departments?"""
-        meaning = self.encoder.encode(texts, normalize_embeddings=True)
-        departments = self.router.model.predict_proba([clean_text(t) for t in texts])
-        departments = departments / np.linalg.norm(departments, axis=1, keepdims=True)
-        return ((1 - DEPARTMENT_WEIGHT) * meaning @ meaning.T
-                + DEPARTMENT_WEIGHT * departments @ departments.T)
+        vectors = self.embed(texts)
+        return vectors @ vectors.T
 
     def group(self, texts: list[str]) -> np.ndarray:
         """Give the same number to complaints that describe the same problem."""
@@ -67,6 +72,6 @@ class IncidentDetector:
 
     def _department(self, texts: pd.Series) -> str:
         # Tek tek oylamak yerine olasılıkları ortala, kararsız metinler sonucu az etkiler
-        average = self.router.model.predict_proba([clean_text(t) for t in texts]).mean(axis=0)
+        average = self.router.model.predict_proba([self.router.clean(t) for t in texts]).mean(axis=0)
         # Olayın her zaman bir birimi olur, bu yüzden "İnsan kontrolü" sınıfı sayılmaz
         return department_guess(average[None], self.router.classes)[0]

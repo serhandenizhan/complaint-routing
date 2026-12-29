@@ -10,7 +10,7 @@ from mock_stream import CALIBRATION, CHECK, TOPICS
 from router import Router
 
 THRESHOLDS = [0.32, 0.34, 0.36, 0.38, 0.40, 0.42]
-ROUNDS = 8
+ROUNDS = 30               # Az denemede tek bir yanlış alarm eşiği değiştiriyordu
 MAX_FALSE_ALARM = 0.05   # Kabul ettiğimiz en yüksek yanlış alarm oranı
 
 
@@ -24,13 +24,20 @@ def background(rng, real: pd.DataFrame, topics: list[str]) -> list[str]:
 
 def evaluate(detector: IncidentDetector, real: pd.DataFrame, topics: list[str]) -> pd.DataFrame:
     rng = np.random.default_rng(42)
+    texts = list(dict.fromkeys(real["text"].tolist() + [t for topic in topics for t in TOPICS[topic]]))
+    vectors = dict(zip(texts, detector.embed(texts)))   # Her metin bir kez hesaplanır
+
+    def distances(complaints: list[str]) -> np.ndarray:
+        chosen = np.array([vectors[text] for text in complaints])
+        return 1 - chosen @ chosen.T
+
     with_incident, without_incident = [], []
     for topic in topics:
         others = [t for t in topics if t != topic]
         for _ in range(ROUNDS):
             noise = background(rng, real, list(rng.choice(others, 3, replace=False)))
-            with_incident.append(1 - detector.similarity(TOPICS[topic] + noise))
-            without_incident.append(1 - detector.similarity(noise))
+            with_incident.append(distances(TOPICS[topic] + noise))
+            without_incident.append(distances(noise))
 
     rows = []
     for threshold in THRESHOLDS:
@@ -49,7 +56,7 @@ def evaluate(detector: IncidentDetector, real: pd.DataFrame, topics: list[str]) 
         rows.append({"threshold": threshold, "found": found / len(with_incident),
                      "unrelated_per_incident": strangers / max(found, 1),
                      "false_alarm": alarms / len(without_incident)})
-    return pd.DataFrame(rows).round(2)
+    return pd.DataFrame(rows).round(3)
 
 
 def main() -> None:
@@ -60,9 +67,9 @@ def main() -> None:
     detector = IncidentDetector(Router.load())
     calibration = evaluate(detector, real, CALIBRATION)
     print("calibration", calibration.to_string(index=False), sep="\n")
-    # Kural baştan belli: yanlış alarm sınırını aşmayanlar içinde en çok olayı bulan
+    # Yanlış alarm sınırını aşmayanlar içinde en çok olayı bulan; eşitlikte en az yanlış alarm veren
     allowed = calibration[calibration["false_alarm"] <= MAX_FALSE_ALARM]
-    chosen = allowed.sort_values(["found", "threshold"], ascending=[False, True]).iloc[0]
+    chosen = allowed.sort_values(["found", "false_alarm"], ascending=[False, True]).iloc[0]
     print(f"chosen threshold: {chosen['threshold']}")
     check = evaluate(detector, real, CHECK)
     print("check", check[check["threshold"] == chosen["threshold"]].to_string(index=False), sep="\n")

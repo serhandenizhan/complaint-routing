@@ -147,7 +147,7 @@ def analysis_tab(store: ComplaintStore) -> None:
         st.caption(f"Her sütun bir ilçenin şikayetlerinin dağılımıdır. En az {MIN_DISTRICT_TOTAL} şikayeti "
                    "olan ilçeler gösterilir. Birimler model tahminidir ve hata içerir. "
                    "Model bu şikayetlerin çoğuyla eğitildiği için otomatik yönlenme burada yüksek görünür, "
-                   "ayrı test setinde %85'dir. "
+                   "ayrı test setinde %86'dir. "
                    "Veri seti ilçelerin tamamını temsil etmeyebilir.")
 
 

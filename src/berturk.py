@@ -5,6 +5,7 @@ import numpy as np
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+BASE_MODEL = "dbmdz/bert-base-turkish-cased"
 MAX_LENGTH = 160   # Daha uzun şikayetlerin yalnızca başı okunur
 BATCH_SIZE = 32
 
