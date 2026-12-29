@@ -1,12 +1,13 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from departments import HUMAN_REVIEW
 from router import Router
-from topics import split_message
+from topics import find_departments, split_message
 
 
 @pytest.fixture(scope="module")
@@ -32,3 +33,17 @@ def test_two_complaints_for_one_department_are_routed(router, text, department):
 
 def test_long_story_is_not_split_at_every_sentence():
     assert len(split_message("Yol bozuk. " + "Araba çukura girdi. " * 12)) == 1
+
+
+def test_without_a_connector_the_second_sentence_needs_stronger_evidence():
+    class FixedRouter:
+        classes = ["Temizlik İşleri", "Veteriner İşleri"]
+        clean = staticmethod(lambda text: text)
+
+        class model:
+            @staticmethod
+            def predict_proba(pieces):
+                return np.array([[0.99, 0.01], [0.30, 0.70]])
+
+    assert find_departments("Çöpler alınmadı. Kediler geldi.", FixedRouter, 0.60) == ["Temizlik İşleri"]
+    assert len(find_departments("Çöpler alınmadı, bir de kediler geldi.", FixedRouter, 0.60)) == 2

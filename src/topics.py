@@ -7,6 +7,7 @@ CONNECTORS = re.compile(r"\b(?:ayrıca|ayrica|üstelik|ustelik|bir de|bi de|bide
 SENTENCE_END = re.compile(r"[.!?;\n]+")
 SHORT_MESSAGE = 25   # Uzun şikayette her cümle ayrı sorun değildir, olayın hikâyesidir
 MIN_WORDS = 2
+SENTENCE_THRESHOLD = 0.80   # Bağlaç yoksa ikinci cümle çoğu zaman ilk sorunun sonucudur, daha güçlü kanıt iste
 
 
 def split_message(text: str) -> list[str]:
@@ -23,6 +24,8 @@ def find_departments(text: str, router, threshold: float) -> list[str]:
     pieces = split_message(text)
     if len(pieces) < 2:
         return []
+    if not CONNECTORS.search(text):
+        threshold = max(threshold, SENTENCE_THRESHOLD)
     found = []
     for row in router.model.predict_proba([router.clean(piece) for piece in pieces]):
         department = router.classes[row.argmax()]

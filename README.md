@@ -141,6 +141,15 @@ Contrast check: 24 sentences in which a word points to the wrong department. The
 | Third | 12 | 6 | 6 |
 | Fourth | 17 | 5 | 2 |
 
+Second closed exam: 40 sentences written with ChatGPT, 30 clear and the rest between two departments or with two problems. The answers were scored by a rule fixed in advance.
+
+| Version | Right decision | Sent to a person | Wrong department |
+|---|---|---|---|
+| Third | 32 | 2 | 6 |
+| Fourth, with the first two-problem rule | 33 | 4 | 3 |
+
+The current two-problem rule was changed because of two of these sentences, so no newer score is given on this exam.
+
 Known weak spot: figurative wording. "cadde yüzme havuzu gibi oldu" (the street turned into a swimming pool) goes to Kültür ve Sosyal İşler with 100% confidence.
 
 ### Short sentences
@@ -157,16 +166,19 @@ Key words are found by removing each word in turn and measuring the drop in conf
 
 ## Messages with two problems
 
-`src/topics.py` splits a message at connecting words such as "ayrıca" and "bir de". Messages of up to 25 words are also split at the end of sentences. Each part goes through the model. If the parts point to different departments with at least 0.60 confidence, the message goes to a person together with the names of those departments.
+`src/topics.py` splits a message at connecting words such as "ayrıca" and "bir de". Messages of up to 25 words are also split at the end of sentences. Each part goes through the model. If the parts point to different departments, the message goes to a person together with the names of those departments.
 
-| Check | Result |
-|---|---|
-| 16 new two-problem sentences: sent to a person | 13 (11 without this step) |
-| 16 new two-problem sentences: both departments named | 10 |
-| 16 new sentences with two complaints for one department: stopped by mistake | 0 |
-| 293 test complaints: stopped although the model was right | 5 |
+A connecting word is a sign of a second problem, so 0.60 confidence is enough for each part. Without one, the next sentence is often a result of the first ("Pedestrians cannot pass any more"), so each part needs 0.80. The first rule used 0.60 everywhere and stopped single-problem messages by mistake in the second closed exam. The new value was chosen on 60 separate sentences, then checked on these:
 
-The 32 sentences were written by Claude and opened after the rule was fixed. Two problems joined only by a comma or "ve" are usually missed.
+| Check (sentences written by Claude) | 0.60 everywhere | Current rule |
+|---|---|---|
+| 30 one-problem messages of two sentences: stopped by mistake | 5 | 3 |
+| 15 two-problem messages without a connecting word: sent to a person | 15 | 13 |
+| 16 mixed two-problem messages: sent to a person | 13 | 13 |
+| 16 messages with two complaints for one department: stopped by mistake | 0 | 0 |
+| 293 test complaints: stopped although the model was right | 5 | 5 |
+
+Two problems joined only by a comma or "ve" are usually missed.
 
 ## Incident detection
 
