@@ -50,6 +50,26 @@ When they disagree, the average confidence drops. A complaint goes to a person w
 
 `src/spelling.py` runs before the model. It learns how words are written in the training complaints, then restores missing Turkish letters ("copler" becomes "çöpler"). If the text has no Turkish letters at all, it also repairs spoken endings ("alinmio") and single-letter mistakes ("asvalt"). Words that already have Turkish letters are left alone, so "ölmüş" does not turn into "olmuş". Words that the BERTurk tokenizer knows in at most two pieces count as valid, so "bursu" does not turn into "kursu". On held-out titles written without Turkish letters, 0.8% of the correctly spelled words still became a different word.
 
+### Place names
+
+`src/preprocess.py` replaces district and neighborhood names with one token, so the model cannot decide by place. The rules were corrected after the model was frozen:
+
+- Only one word before "mahallesi" is hidden. The earlier rule hid two, and the first was often the complaint itself ("yolda çukur var Çiçek Mahallesi").
+- Endings such as "Mamaktaki" and district names without Turkish letters ("kadikoyde") are now hidden.
+- District names that are also everyday words (Kazan, Kartal, Çubuk) are hidden only next to a clue: an apostrophe, "belediye", "ilçe" or another place name. "Kartalda" without an apostrophe is therefore not hidden.
+
+The model weights did not change: they were trained on text cleaned with the earlier rule, while the application uses the corrected one. Retraining with the corrected rule was tried on two validation folds and rejected, because wrongly routed complaints on well-written and careless full text rose from 82 to 96, although macro F1 also rose (0.947 to 0.954 and 0.940 to 0.943). Running the training scripts now would therefore give different weights.
+
+| Check | Earlier rule | Corrected rule |
+|---|---|---|
+| Validation macro F1, full complaint | 0.947 | 0.947 |
+| Validation macro F1, careless | 0.940 | 0.941 |
+| Validation, wrongly routed in both texts | 82 | 81 |
+| 40 new sentences with these gaps: correct | 31 | 39 |
+| 293 test complaints: correct / wrong / sent to a person | 243 / 7 / 43 | 244 / 7 / 42 |
+
+The 40 sentences were written by Claude after the rule was fixed, so they are not an independent exam. The test set was opened once, after the decision; its macro F1 stayed at 0.922. Other scores in this file were measured with the earlier rule unless stated.
+
 ### Model choice
 
 The model and the threshold were chosen with 3-fold cross-validation on the training data, before the test set was opened. Validation labels come mostly from rules and models, so these figures are for comparison only. Sentences added for later versions are not part of this comparison.
@@ -152,6 +172,10 @@ The current two-problem rule was changed because of two of these sentences, so n
 
 Known weak spot: figurative wording. "cadde yüzme havuzu gibi oldu" (the street turned into a swimming pool) goes to Kültür ve Sosyal İşler with 100% confidence.
 
+### Rejected fifth version
+
+61 more synthetic sentences with figurative wording were tried. The acceptance rule was written before training: validation macro F1 may fall by at most 0.005. It fell from 0.947 to 0.941 on full complaints and from 0.940 to 0.929 on careless ones, so the fourth version was kept. Part of such a small change can be training randomness. On 66 figurative sentences kept out of training, the fourth version decides 52 correctly, sends 13 to a person and 1 to the wrong department.
+
 ### Short sentences
 
 `mock/demo_sentences.csv` has 160 short everyday sentences that are not in the training data. They were written by Claude and are reported separately from the test set. Set A was used while improving the data, set B was opened once at the end. With the second version, 60 of the 72 complaints in set B were routed, all correctly, and 1 of 8 unclear sentences was sent to a department. With the third version, 63 were routed, all correctly, and 1 of 8 unclear sentences was sent to a department. With the fourth, 65 were routed, all correctly, and no unclear sentence was sent to a department. In set A, the fourth version made one mistake, the figurative sentence above.
@@ -216,7 +240,7 @@ The first visit to the incidents tab downloads the sentence model. After that th
 
 Run the tests with `python -m pytest`.
 
-To rebuild the data and retrain the models:
+To rebuild the data and retrain the models (this gives different weights, see "Place names"):
 
 ```
 python src/split_data.py
