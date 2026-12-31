@@ -9,7 +9,7 @@ A prototype that reads a citizen's complaint in Turkish and routes it to the rig
 3. `src/ensemble.py` averages two models: TF-IDF with logistic regression (words) and a fine-tuned BERTurk (meaning).
 4. `src/router.py` picks one of nine departments. The complaint goes to a person if the confidence is below 0.60 or the message is unclear. It also shows the words that affected the decision most.
 5. `src/topics.py` finds messages with two problems for different departments. These also go to a person.
-6. `src/incidents.py` opens an incident when at least 5 people in one neighborhood report a similar problem within 24 hours.
+6. `src/incidents.py` opens an incident when at least 5 people in one neighborhood report a similar problem within 24 hours. If the group is unclear or outside the municipality's work, the incident is marked for a person.
 
 `app.py` is the Streamlit screen, with tabs for routing, incidents and analysis. Everything runs locally.
 
@@ -26,9 +26,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The incidents tab downloads a sentence model on the first visit. After that the application works offline.
+The application downloads a sentence model for incident detection when the first complaint is saved. After that it works offline.
 
-Run the tests with `python -m pytest`.
+Run the tests with `python -m pytest`. Tests that need `data/` or `models/` are skipped in a fresh clone.
 
 ## Data
 
@@ -47,7 +47,7 @@ On the 293 test complaints that have a department:
 | Keyword rules only | 210 | 9 | 74 |
 | This version | 244 | 7 | 42 |
 
-Macro F1 is 0.922. `src/evaluate_test.py` prints the model scores.
+Macro F1 is 0.922. `src/evaluate_test.py` prints these results and the test scores below.
 
 ## Limits
 

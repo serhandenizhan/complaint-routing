@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from conftest import needs_models
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from departments import HUMAN_REVIEW
 from router import Router
@@ -15,12 +17,14 @@ def router():
     return Router.load()
 
 
+@needs_models
 def test_two_problems_go_to_a_person_with_both_departments(router):
     result = router.route("Çöpler alınmıyor, ayrıca sokak lambası da yanmıyor")
     assert result.department == HUMAN_REVIEW
     assert set(result.topics) == {"Temizlik İşleri", "Fen İşleri"}
 
 
+@needs_models
 @pytest.mark.parametrize("text, department", [
     ("Çöpler toplanmıyor, ayrıca konteyner de kırık", "Temizlik İşleri"),
     ("Köpekler hem çocukları kovalıyor hem de gece havlıyor", "Veteriner İşleri"),

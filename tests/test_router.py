@@ -3,10 +3,14 @@ from pathlib import Path
 
 import pytest
 
+from conftest import needs_models
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from departments import HUMAN_REVIEW
 from ensemble import EnsembleModel
 from router import CONFIDENCE_THRESHOLD, Router
+
+pytestmark = needs_models   # Bu dosyadaki bütün testler
 
 
 @pytest.fixture(scope="module")

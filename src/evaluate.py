@@ -36,7 +36,7 @@ def score_departments(labels, probabilities, classes) -> dict:
 
 
 def score_routing(labels, probabilities, classes, threshold: float) -> dict:
-    """What would the application do? Unsure or unclear complaints go to a person."""
+    """Decide by the threshold only, to compare models. The application also checks for two problems."""
     labels = np.array(labels, dtype=object)
     prediction = np.array(classes, dtype=object)[probabilities.argmax(axis=1)]
     routed = (probabilities.max(axis=1) >= threshold) & (prediction != HUMAN_REVIEW)
@@ -46,3 +46,12 @@ def score_routing(labels, probabilities, classes, threshold: float) -> dict:
             "correct_when_routed": round(float(correct[known & routed].mean()), 3),
             "wrong": int((routed & ~correct).sum()),
             "unclear_stopped": f"{(~routed & ~known).sum()}/{(~known).sum()}"}
+
+
+def count_decisions(labels, decisions) -> dict:
+    """Count the decisions for the complaints that have a department."""
+    labels, decisions = np.array(labels, dtype=object), np.array(decisions, dtype=object)
+    known = labels != HUMAN_REVIEW
+    right, person = decisions == labels, decisions == HUMAN_REVIEW
+    return {"correct": int((known & right).sum()), "wrong": int((known & ~right & ~person).sum()),
+            "person": int((known & person).sum()), "unclear_routed": int((~known & ~person).sum())}

@@ -6,9 +6,9 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 from sklearn.cluster import AgglomerativeClustering
 
-from evaluate import department_guess
 from router import Router
 
+# Cümlelerin anlamını karşılaştırmak için eğitilmiş Türkçe model
 MODEL_NAME = "emrecan/bert-base-turkish-cased-mean-nli-stsb-tr"
 WINDOW_HOURS = 24          # Bu süreden eski şikayetler yeni olaya katılmaz
 MIN_REPORTERS = 5          # Olay demek için gereken farklı kişi sayısı
@@ -73,5 +73,5 @@ class IncidentDetector:
     def _department(self, texts: pd.Series) -> str:
         # Tek tek oylamak yerine olasılıkları ortala, kararsız metinler sonucu az etkiler
         average = self.router.model.predict_proba([self.router.clean(t) for t in texts]).mean(axis=0)
-        # Olayın her zaman bir birimi olur, bu yüzden "İnsan kontrolü" sınıfı sayılmaz
-        return department_guess(average[None], self.router.classes)[0]
+        # "İnsan kontrolü" öndeyse sorun belediyenin değildir (örneğin elektrik kesintisi), birime atanmaz
+        return self.router.classes[average.argmax()]

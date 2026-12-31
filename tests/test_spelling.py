@@ -4,9 +4,13 @@ from pathlib import Path
 import pytest
 from transformers import AutoTokenizer
 
+from conftest import needs_models
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from ensemble import BERTURK_PATH
 from spelling import SpellingFixer
+
+pytestmark = needs_models   # Bu dosyadaki bütün testler
 
 # Küçük bir sözlük yeter: her kelime şikayetlerde sık geçmiş gibi
 WORDS = "çöpler alınmıyor asfalt çökmüş trafik ışıkları olmuş korkuyoruz bilet kursu"

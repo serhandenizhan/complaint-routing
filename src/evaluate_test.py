@@ -6,7 +6,8 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 from departments import DEPARTMENTS, HUMAN_REVIEW
-from evaluate import ROOT, department_guess, load_sets, score_departments, score_routing
+from evaluate import ROOT, count_decisions, department_guess, load_sets, score_departments, score_routing
+from label_rules import label
 from router import CONFIDENCE_THRESHOLD, Router
 
 
@@ -15,6 +16,12 @@ def main() -> None:
     router = Router.load()
     ensemble = router.model
     cleaned = test["text"].map(router.clean)
+    # Uygulamanın gerçek kararı: eşik ve iki sorun kontrolü birlikte
+    rules = [DEPARTMENTS.get(label(text), HUMAN_REVIEW) for text in test["text"]]
+    decisions = [router.route(text, explain=False).department for text in test["text"]]
+    print("keyword rules", count_decisions(test["label"], rules))
+    print("application", count_decisions(test["label"], decisions))
+
     models = {"TF-IDF": ensemble.tfidf, "BERTurk": ensemble.berturk, "Average": ensemble}
     names, by_department = list(DEPARTMENTS.values()), {}
     for name, model in models.items():
@@ -25,6 +32,10 @@ def main() -> None:
         guess = department_guess(probabilities, model.classes_)
         by_department[name] = f1_score(test["label"][known], guess[known], labels=names, average=None)
     print(pd.DataFrame(by_department, index=names).round(2).to_string())
+
+    checked = test["label_source"].str.startswith("human")
+    print("checked by a person", score_departments(test["label"][checked],
+                                                   ensemble.predict_proba(cleaned[checked]), ensemble.classes_))
 
     demo = pd.read_csv(ROOT / "mock/demo_sentences.csv")
     for name, group in demo.groupby("set"):

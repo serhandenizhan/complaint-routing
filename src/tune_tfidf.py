@@ -1,4 +1,5 @@
 """Try a few TF-IDF settings with cross-validation on the training set only."""
+import numpy as np
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
 from evaluate import load_sets
@@ -11,10 +12,19 @@ GRID = {
 }
 
 
+def split_by_complaint(train, count: int = 5):
+    """Yield row numbers to learn from and to be examined on. Only full real complaints are in the exam."""
+    full = np.flatnonzero(train["source"].isin(["rule", "model"]))
+    folds = StratifiedKFold(n_splits=count, shuffle=True, random_state=42)
+    for _, held_out in folds.split(full, train["label"].iloc[full]):
+        exam = full[held_out]
+        # Sınavdaki şikayetin başlığı da eğitimden çıkmalı, yoksa model cevabı görmüş olur
+        yield np.flatnonzero(~train["id"].isin(train["id"].iloc[exam])), exam
+
+
 def main() -> None:
     train, _ = load_sets()   # Test setine burada bilerek dokunmuyoruz
-    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    search = GridSearchCV(build_model(), GRID, scoring="f1_macro", cv=folds, n_jobs=4)
+    search = GridSearchCV(build_model(), GRID, scoring="f1_macro", cv=list(split_by_complaint(train)), n_jobs=4)
     search.fit(train["clean"], train["label"])
     for params, mean, std in zip(search.cv_results_["params"],
                                  search.cv_results_["mean_test_score"],
