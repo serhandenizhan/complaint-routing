@@ -10,6 +10,7 @@ from preprocess import clean_text
 from topics import find_departments
 
 CONFIDENCE_THRESHOLD = 0.60   # Altında kalan şikayete insan bakar
+WEAK_ALONE, STRONG_TOGETHER = 0.10, 0.20   # İkili ancak tek tek zayıf, birlikte güçlüyse gösterilir
 CANDIDATE_WORDS = 12           # Açıklama için iki modelle denenecek en fazla kelime
 
 
@@ -56,7 +57,8 @@ class Router:
 
     def _key_words(self, cleaned: str, best: int, confidence: float, limit: int = 4) -> list[str]:
         """Remove each word in turn; the ones that lower the confidence most matter most."""
-        words = [w for w in dict.fromkeys(re.findall(r"\w{2,}", cleaned)) if w != "yeradı"]
+        in_order = re.findall(r"\w{2,}", cleaned)
+        words = [w for w in dict.fromkeys(in_order) if w != "yeradı"]
         if not words:
             return []
         without = {w: re.sub(rf"\b{re.escape(w)}\b", " ", cleaned) for w in words}
@@ -67,4 +69,19 @@ class Router:
             words = [words[i] for i in fast.argsort()[:CANDIDATE_WORDS]]
         drops = confidence - self.model.predict_proba([without[w] for w in words])[:, best]
         ranked = sorted(zip(drops, words), reverse=True)
-        return [word for drop, word in ranked[:limit] if drop > 0.01]
+        single = [word for drop, word in ranked[:limit] if drop > 0.01]
+        return self._key_pair(cleaned, in_order, dict(zip(words, drops)), best, confidence) + single
+
+    def _key_pair(self, cleaned: str, in_order: list[str], drops: dict, best: int, confidence: float) -> list[str]:
+        """Find two neighboring words that matter only together, such as "sivrisinek ilaçlaması"."""
+        # Biri silinince öbürü kararı tek başına taşıyorsa tekli silme ikisini de önemsiz sanır
+        pairs = [(a, b) for a, b in dict.fromkeys(zip(in_order, in_order[1:]))
+                 if a != b and max(drops.get(a, 1), drops.get(b, 1)) < WEAK_ALONE]
+        if not pairs:
+            return []
+        without = [re.sub(rf"\b(?:{re.escape(a)}|{re.escape(b)})\b", " ", cleaned) for a, b in pairs]
+        together = confidence - self.model.predict_proba(without)[:, best]
+        strongest = together.argmax()
+        a, b = pairs[strongest]
+        enough = max(STRONG_TOGETHER, drops[a] + drops[b] + WEAK_ALONE)
+        return [f"{a} + {b}"] if together[strongest] >= enough else []

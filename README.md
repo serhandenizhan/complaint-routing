@@ -186,7 +186,7 @@ A further 48 sentences, mostly with careless spelling, were also written by Clau
 
 `app.py` (screen) -> `src/router.py` (threshold and key words) -> `src/spelling.py` (repairs spelling) -> `src/preprocess.py` (hides place names) -> `src/ensemble.py` (average) -> TF-IDF and `src/berturk.py`.
 
-Key words are found by removing each word in turn and measuring the drop in confidence. In long complaints, TF-IDF first picks 12 candidate words to keep the answer fast.
+Key words are found by removing each word in turn and measuring the drop in confidence. Neighboring words are then removed together: if each is weak alone (a drop below 0.10) but the pair is strong (at least 0.20, and 0.10 more than the two drops added), the strongest such pair is shown first, for example "sivrisinek + ilaçlaması". In 222 short synthetic sentences, single words missed such a pair in 27 and neighboring pairs found 21 of them; the gain on long real complaints was smaller (3 of 7). The decision does not change. In long complaints, TF-IDF first picks 12 candidate words to keep the answer fast.
 
 ## Messages with two problems
 

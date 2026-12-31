@@ -65,3 +65,15 @@ def test_weak_spots_found_in_live_trials(router, text, department):
 ])
 def test_similar_words_different_departments(router, text, department):
     assert router.route(text).department == department
+
+
+@pytest.mark.parametrize("text, pair", [
+    ("Sivrisinek ilaçlaması yapılmadı", "sivrisinek + ilaçlaması"),
+    ("yüzme kursu var mı", "yüzme + kursu"),
+])
+def test_words_that_matter_only_together_are_shown_as_a_pair(router, text, pair):
+    assert router.route(text).key_words[0] == pair
+
+
+def test_one_strong_word_is_not_paired_with_a_neighbor(router):
+    assert not any("+" in word for word in router.route("park pislik içinde şişe dolu").key_words)
