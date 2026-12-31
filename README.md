@@ -17,7 +17,7 @@ A prototype that reads a citizen's complaint in Turkish and routes it to the rig
 
 Requires Python 3.11 or later.
 
-`data/` and `models/` are not in the repository, because the complaints contain personal details and the model files are large. Copy both folders into the project root before running. Routing does not work without `models/`, and the analysis tab needs `data/summary.csv`.
+The data and model files are not shared, because the complaints contain personal details and the model files are large. A fresh clone therefore cannot route complaints or show the analysis tab, but the application can be shown in a live demo. With the `data/` and `models/` folders in the project root, it runs like this:
 
 ```
 python3 -m venv .venv
